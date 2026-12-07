@@ -633,41 +633,91 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 }
 /* ---------- pen notes in the margin ---------- */
 .ann{position:absolute;display:flex;align-items:flex-end;gap:2px;pointer-events:none;color:color-mix(in srgb,var(--ink) 82%,var(--stock));z-index:2;}
-.ann .t{font:400 26px/1 "Biro","Hand",cursive;white-space:nowrap;rotate:-3deg;}
+/* the ink is never even: it thins out mid-word and comes back where the pen was pressed */
+.ann .t{font:400 26px/1 "Biro","Hand",cursive;white-space:nowrap;rotate:-3deg;padding:0 2px;
+ background:linear-gradient(97deg,currentColor 0 30%,color-mix(in srgb,currentColor 74%,var(--stock)) 44%,currentColor 58% 82%,color-mix(in srgb,currentColor 78%,var(--stock)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .ann svg{width:58px;height:44px;flex:none;overflow:visible;}
 .ann path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
-/* backstory: above the step grid, the arrow drops onto it */
-.seq{position:relative;}
-.ann-seq{right:2%;bottom:calc(100% + 2px);flex-direction:row-reverse;align-items:flex-start;}
-.ann-seq svg{rotate:8deg;margin-top:12px;}
-/* skills: a ring round the first thing listed, the note under the group */
+/* backstory: a brace over all sixteen steps, the note above it */
+.seqann{align-items:end;margin-bottom:-4px;}
+.ann-seq{position:relative;grid-column:2/-1;flex-direction:column-reverse;align-items:center;gap:0;}
+.ann-seq svg{width:100%;height:14px;}
+.ann-seq path{vector-effect:non-scaling-stroke;stroke-width:2;}
+.ann-seq .t{rotate:-1.5deg;margin-bottom:3px;}
+/* skills: what the projects are written in, and what the job is */
 .sk .ring{position:relative;}
 .sk .ring::before{content:"";position:absolute;inset:-8px -12px -7px -12px;background:currentColor;opacity:.8;pointer-events:none;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
-.skl .sk:first-child{position:relative;overflow:visible;}
-.ann-cs{position:relative;display:flex;margin:6px 0 0 18px;width:max-content;}
-.ann-cs .t{margin-bottom:4px;}
-/* education: over the end of the line */
-.ann-tl{right:52px;top:30px;flex-direction:row-reverse;align-items:flex-start;}
-.ann-tl svg{width:46px;height:36px;margin:-18px 0 0 2px;}
+.skl .sk:nth-child(-n+2){position:relative;overflow:visible;}
+.ann-cs,.ann-ai{position:relative;display:flex;width:max-content;}
+.ann-cs{margin:6px 0 0 18px;} .ann-cs .t{margin-bottom:4px;}
+.ann-ai{margin:10px 0 0 64px;align-items:flex-start;} .ann-ai svg{position:absolute;left:-58px;top:6px;width:52px;height:46px;} .ann-ai .t{rotate:2deg;}
+/* education: the January point is ringed and the note points into the ring */
+.tl .jan{position:absolute;top:-6px;width:38px;height:38px;translate:-50% 0;background:currentColor;color:color-mix(in srgb,var(--ink) 82%,var(--stock));pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M24 4 C 10 2 3 12 5 23 C 7 34 22 38 31 31 C 39 24 37 9 26 6 C 22 5 17 6 14 8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M24 4 C 10 2 3 12 5 23 C 7 34 22 38 31 31 C 39 24 37 9 26 6 C 22 5 17 6 14 8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+.ann-tl{right:22px;top:26px;flex-direction:row-reverse;align-items:flex-start;}
+.ann-tl svg{width:40px;height:34px;margin:-22px 0 0 2px;}
 .ann-tl .t{font-size:24px;}
 /* contact: under the buttons, pointing back up at Send */
 .ann-send{position:relative;display:flex;margin:-4px 0 0 34px;width:max-content;}
 .ann-send .t{margin-bottom:2px;}
 /* drawn in after the card lands, like the dividers */
-.card.fresh .ann path{stroke-dasharray:1;stroke-dashoffset:1;} .card.fresh .ann .t{clip-path:inset(-12px 100% -12px 0);}
+.card.fresh .ann path{stroke-dasharray:1;stroke-dashoffset:1;} .card.fresh .ann .t,.card.fresh .tl>.jan{clip-path:inset(-12px 100% -12px 0);}
 .card.fresh .tl>.ann,.card.draw .tl>.ann{clip-path:none;animation:none;}
 @keyframes annline{to{stroke-dashoffset:0;}}
 .card.draw .ann path{stroke-dasharray:1;stroke-dashoffset:1;animation:annline .45s cubic-bezier(.4,.4,.3,1) forwards 1.05s;}
 .card.draw .ann .t{animation:pen .6s cubic-bezier(.3,.5,.3,1) both .55s;}
+.card.draw .tl>.jan{animation:pen .4s cubic-bezier(.3,.5,.3,1) both .35s;}
 .card.fresh .sk .ring::before{clip-path:inset(0 100% 0 0);}
 .card.draw .sk .ring::before{animation:pen .5s cubic-bezier(.3,.5,.3,1) both .4s;}
 /* small cards: the margin is gone, so are the notes */
-@container card (max-width:660px){.ann{display:none;}}
+@container card (max-width:660px){.ann,.tl .jan{display:none;}}
 @container card (max-height:430px){.ann-send{display:none;}}
-@container card (max-width:879px) or (max-height:539px){.ann-cs{display:none;}}
-/* ---------- the backs are notebook pages: a dot grid ---------- */
-.face.back{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--rule) 85%,var(--ink)) 1.1px,transparent 1.6px) 14px 14px/24px 24px,var(--stock);}
+@container card (max-width:879px) or (max-height:539px){.ann-cs,.ann-ai{display:none;}}
 /* short cards: the intro repeats the two entries below it, so it goes first */
-@container card (min-width:661px) and (max-height:579px){.xp.edu>.lead{display:none;}}
+@container card (min-width:601px) and (max-height:549px){.xp.edu>.lead{display:none;}}
+/* ---------- paper that has been handled ----------
+   every card is a little toned where hands held it: a soft patch, darker edges, and on some a faint ring
+   where something was put down on it. Where it sits changes from card to card, so no two look alike. */
+.face{--tone:color-mix(in srgb,var(--edge) 34%,transparent);--edge2:color-mix(in srgb,var(--edge) 46%,transparent);
+ --paper:radial-gradient(55% 45% at var(--sx,88%) var(--sy,8%),var(--tone),transparent 72%),
+  radial-gradient(38% 30% at var(--bx,6%) var(--by,96%),color-mix(in srgb,var(--edge) 22%,transparent),transparent 70%),
+  radial-gradient(150% 130% at 50% 45%,transparent 64%,var(--edge2) 100%);
+ background:var(--paper),var(--stock);}
+.card:nth-child(3n+2) .face{--sx:10%;--sy:12%;--bx:92%;--by:90%;}
+.card:nth-child(3n) .face{--sx:70%;--sy:96%;--bx:4%;--by:20%;}
+.card:nth-child(4n+1) .face.back{--sx:30%;--sy:4%;}
+/* the backs are notebook pages: a dot grid under the toning */
+.face.back{background:var(--paper),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--rule) 85%,var(--ink)) 1.1px,transparent 1.6px) 14px 14px/24px 24px,var(--stock);}
+/* a mug was put down on a few of them once */
+.card:nth-child(5n+3) .face.back::before,.card:nth-child(7n+1) .face.front::before{content:"";position:absolute;width:150px;height:150px;right:7%;bottom:9%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,transparent 86%,color-mix(in srgb,var(--edge) 55%,transparent) 90%,transparent 93%,color-mix(in srgb,var(--edge) 26%,transparent) 97%,transparent);
+ -webkit-mask:conic-gradient(from 40deg,#000 0 62%,#0004 70%,#000 78% 100%);mask:conic-gradient(from 40deg,#000 0 62%,#0004 70%,#000 78% 100%);rotate:-14deg;}
+.card:nth-child(7n+1) .face.front::before{right:auto;left:-38px;bottom:auto;top:-30px;opacity:.75;}
+/* ---------- handwriting that was actually written ---------- */
+/* pressure: some words come out lighter, some heavier, and they don't all sit on the same line */
+.note .w:nth-child(9n+4){opacity:.8;}
+.note .w:nth-child(13n+7){opacity:.9;translate:0 .04em;}
+.note .w:nth-child(11n+2){rotate:-.9deg;}
+.note .w:nth-child(7n+5){rotate:.7deg;translate:0 -.03em;}
+body .note .w:nth-child(17n+10){-webkit-text-stroke:.45px currentColor;}
+/* a word crossed out and written again */
+.note s{position:relative;text-decoration:none;opacity:.72;margin-right:.08em;}
+.note s::after{content:"";position:absolute;left:-.12em;right:-.18em;top:48%;height:.5em;translate:0 -50%;background:var(--ink);pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 30 9 60 11 98 7 M6 15 C 40 12 70 13 95 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 30 9 60 11 98 7 M6 15 C 40 12 70 13 95 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+.note.writing s::after{clip-path:inset(-4px 100% -4px 0);}
+.note.writing.lit s::after{animation:pen .3s ease-out forwards var(--hd,0ms);}
+/* a word left out and put in above the line, with a caret */
+.note ins{position:relative;display:inline-block;text-decoration:none;font-size:.74em;translate:0 -.62em;margin:0 -.15em 0 -.05em;rotate:-2deg;}
+.note ins::after{content:"";position:absolute;left:calc(50% - .32em);bottom:-.78em;width:.64em;height:.62em;background:var(--ink);pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M2 15 L10 2 L18 14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M2 15 L10 2 L18 14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+/* the highlighter: on some headings it went over twice at the start, on some it stopped a letter short */
+.note p:nth-child(3n+2) b{background-image:linear-gradient(transparent 70%,color-mix(in srgb,var(--spot) 45%,transparent) 70% 89%,transparent 89%),linear-gradient(transparent 74%,color-mix(in srgb,var(--spot) 55%,transparent) 74% 92%,transparent 92%);background-size:42% 100%,100% 100%;background-position:3px 0,0 0;}
+.note p:nth-child(3n+1) b{background-size:97% 100%;}
+.note.writing p:nth-child(3n+2) b{background-size:0 100%,0 100%;}
+.note.writing.lit p:nth-child(3n+2) b{background-size:42% 100%,100% 100%;}
+.note.writing.lit p:nth-child(3n+1) b{background-size:97% 100%;}
