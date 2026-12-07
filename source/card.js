@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 {{DATA}}
-const ICON={analyzer:'terminal',orderflow:'box',helpdesk:'headset',pharmacy:'pill',portfolio:'globe',tsp:'graph',vocab:'book'};
+const ICON={analyzer:'terminal',localsql:'grid',orderflow:'box',helpdesk:'headset',pharmacy:'pill',portfolio:'globe',tsp:'graph',vocab:'book'};
 const LIVE={portfolio:'https://portfoliotworekrobert.vercel.app'};
 WORK.forEach(w=>{w.shots=SHOTS[w.id]||null;w.hard=HARD[w.id]||null;w.live=LIVE[w.id]||null;});
 const UI={
@@ -34,6 +34,21 @@ const CP={
            "Każda odpowiedź modelu trafia do cache, więc te same dane nigdy nie kosztują drugiego zapytania.",
            "Przetestowany na 66 syntetycznych rozmowach z przychodnią z pięcioma podłożonymi lukami i dwoma wzorcami błędnych odpowiedzi. Wyłapał wszystkie.",
            "C# i .NET 8, 99 testów xUnit i GitHub Actions."]}},
+ localsql:{
+  lead:{en:"A model running on my own GPU that answers questions about a database by writing SQL, tested on BIRD, a benchmark of 1,534 real questions. Every technique is added one at a time, so the results show what each one is actually worth.",
+        pl:"Model działający na mojej karcie graficznej, który odpowiada na pytania o bazę danych, pisząc zapytania SQL, sprawdzony na BIRD, benchmarku z 1534 prawdziwymi pytaniami. Każdą technikę dokładam osobno, więc wyniki pokazują, ile każda naprawdę daje."},
+  does:{en:["A 14B model in Ollama gets 62.4 % of the questions right with example values and repair, and up to 63.8 % with voting.","Scored the same way as BIRD's own script, checked against it answer by answer, with every run file in the repository.","A query guard and an MCP server let other AI agents ask about a database without being able to change it or read hidden columns."],
+        pl:["Model 14B w Ollamie odpowiada dobrze na 62,4% pytań z przykładowymi wartościami i poprawkami, a z głosowaniem na maksymalnie 63,8%.","Oceniany tak samo jak oficjalnym skryptem BIRD i sprawdzony z nim odpowiedź po odpowiedzi, a wszystkie pliki z przebiegów są w repozytorium.","Strażnik zapytań i serwer MCP pozwalają innym agentom AI pytać o bazę bez możliwości jej zmiany ani odczytu ukrytych kolumn."]},
+  why:{en:"Text-to-SQL demos always look great. I wanted to know how far a model that fits on one gaming GPU really gets on a benchmark with real databases, and which of the usual tricks are worth the extra time.",
+       pl:"Dema text-to-SQL zawsze wyglądają świetnie. Chciałem sprawdzić, jak daleko naprawdę zajdzie model, który mieści się na jednej karcie do gier, na benchmarku z prawdziwymi bazami, i które z popularnych sztuczek są warte dodatkowego czasu."},
+  pts:{en:["Five rungs, each adding one technique: a plain prompt, example values, picking the tables first, repair, and voting between five answers.",
+           "Example values fixed the most questions (+54), repair fixed 28 and broke none, and picking the tables first changed nothing.",
+           "Before an agent's query runs, SQLite lists every table and column it touches, so writes and blocked columns are refused, even through a view.",
+           "C# and .NET 10, Ollama, SQLite, MCP, 98 xUnit tests and GitHub Actions."],
+       pl:["Pięć szczebli, każdy z jedną nową techniką: zwykły prompt, przykładowe wartości, wybór tabel, naprawianie i głosowanie pięciu odpowiedzi.",
+           "Przykładowe wartości poprawiły najwięcej (+54), naprawianie 28 bez żadnej straty, a wybór tabel nic nie zmienił.",
+           "Zanim zapytanie agenta się wykona, SQLite wypisuje każdą tabelę i kolumnę, której dotyka, więc zapisy i zablokowane kolumny odpadają, nawet przez widok.",
+           "C# i .NET 10, Ollama, SQLite, MCP, 98 testów xUnit i GitHub Actions."]}},
  orderflow:{
   lead:{en:"The back office of an online shop, without the shop. A customer places an order and pays, the warehouse packs and ships it, and a manager can see how it all went. Every step is checked, so an order can't skip ahead or go back.",
         pl:"Zaplecze sklepu internetowego, bez samego sklepu. Klient składa zamówienie i płaci, magazyn je pakuje i wysyła, a kierownik widzi, jak to wszystko poszło. Każdy krok jest sprawdzany, więc zamówienie nie przeskoczy etapu ani się nie cofnie."},
@@ -194,7 +209,7 @@ function projBack(w){
  return `<div class="bd pb scroll note"><div class="col"><p><b>${K.why}</b> ${w.whyT[LANG]}</p><p><b>${K.inside}</b> ${w.pts[LANG].slice(0,3).join(' ')}</p><p>${w.pts[LANG].slice(3).join(' ')}</p></div><div class="col">${w.hard?`<p><b>${K.hard}</b> ${w.hard[LANG]}</p>`:''}${gal}</div></div>`;
 }
 let GH=[];try{GH=JSON.parse(store.get('rt-gh')||'[]')||[];}catch(_){GH=[];}
-const KNOWNRE=/order.?flow|helpdesk|pharmac|tsp|vocab|restaurant|portfolio|vaccin/i;const KNOWN=['order-flow-management-system','helpdesk-management-system','pharmacy-management-system','tsp-algorithms-benchmark','vocabulary-learning-app','restaurant-process-simulation','vaccination-programme-planner','bot-message-analyzer','audioscope','tworekrobert'];
+const KNOWNRE=/text.?to.?sql|order.?flow|helpdesk|pharmac|tsp|vocab|restaurant|portfolio|vaccin/i;const KNOWN=['order-flow-management-system','helpdesk-management-system','pharmacy-management-system','tsp-algorithms-benchmark','vocabulary-learning-app','restaurant-process-simulation','vaccination-programme-planner','bot-message-analyzer','local-text-to-sql','audioscope','tworekrobert'];
 const KINDRE=[[/^\s*(university|academic|uni)\s+project\s*:\s*/i,'k_academic'],[/^\s*(team|group)\s+project\s*:\s*/i,'k_team'],[/^\s*(personal|side|portfolio)\s+project\s*:\s*/i,'k_personal']];
 function ghKind(desc){const d=desc||'';for(const[re,k]of KINDRE){if(re.test(d)){const t=d.replace(re,'').trim();return{kind:k,desc:t?t.charAt(0).toUpperCase()+t.slice(1):''};}}return{kind:'gh_repo',desc:d.trim()};}
 /* repo slugs to card titles: local-text-to-sql -> Local Text to SQL */
