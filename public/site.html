@@ -631,8 +631,8 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 .tl b.now{top:-22px;padding:0 0 0;color:var(--soft);font-size:22px;} .tl b.now::before{top:24px;height:14px;background:var(--soft);rotate:-5deg;}
 .edu .grid4{flex:0 1 auto;} .edu .tl{margin-top:auto;}
 /* the same school is marked in both places at once */
-.edu:has(.ent:nth-child(1):hover) .tl .s1::after,.edu:has(.ent:nth-child(2):hover) .tl .s2::after,.tl .seg.s1:hover::after,.tl .seg.s2:hover::after{opacity:.55;}
-.edu:has(.tl .s1:hover) .ent:nth-child(1) h4,.edu:has(.tl .s2:hover) .ent:nth-child(2) h4,.edu .ent:hover h4{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--spot) 60%,transparent) 62% 92%,transparent 92%);}
+.edu:has(.grid4>.ent:nth-child(1):hover) .tl .s1::after,.edu:has(.grid4>.ent:nth-child(2):hover) .tl .s2::after,.tl .seg.s1:hover::after,.tl .seg.s2:hover::after{opacity:.55;}
+.edu:has(.tl .s1:hover) .grid4>.ent:nth-child(1) h4,.edu:has(.tl .s2:hover) .grid4>.ent:nth-child(2) h4,.edu .grid4>.ent:hover h4{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--spot) 60%,transparent) 62% 92%,transparent 92%);}
 .edu .ent h4{display:inline;}
 .card.fresh .tl>*{clip-path:inset(-30px 100% -30px 0);}
 .card.draw .tl>*{animation:tlpen .5s cubic-bezier(.3,.5,.3,1) both;animation-delay:calc(140ms + var(--n,0)*65ms);}
@@ -679,7 +679,7 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 .edu .crs3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;}
 .edu .crs .ent h4.mid{font-size:clamp(17px,2.1cqw,21px);line-height:1.12;}
 .edu .crs .ent p{margin-top:4px;}
-.edu .crs .lnk{margin-top:6px;}
+.edu .crs .ent{display:flex;flex-direction:column;align-items:flex-start;} .edu .crs .lnk{margin-top:auto;padding-top:6px;}
 .note a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;}
 .note a:hover{background:var(--spot);color:var(--spot-ink);}
 @media (max-width:720px){
@@ -802,7 +802,7 @@ const I18N={
     p3_why:"Strong focus on the relational model, constraints and views doing the consistency work, not application code.",
     notes_title:"Notes. Education",
     edu1_period:"2022 to present", edu1_body:"Technical Computer Science (B.Eng.), Information Systems in Medicine. Expected graduation: January 2027.",
-    edu2_period:"2018 to June 2022", edu2_body:"IT Technician, specializing in computer networks and systems. Graduated June 2022, including an IT internship at St. Luke's Hospital.",
+    edu2_period:"2018 to June 2022", edu2_body:"IT Technician, specializing in computer networks and systems, with an IT internship at St. Luke's Hospital.",
     mail_title:"Mail", lbl_to:"To", lbl_subject:"Subject", lbl_message:"Message",
     ph_subject:"Let's talk", ph_message:"Hi Robert, ...",
     btn_send:"Send", btn_copy:"Copy email",
@@ -897,7 +897,7 @@ const I18N={
     p3_why:"Mocny nacisk na model relacyjny, spójność pilnowana przez ograniczenia i widoki, nie kod aplikacji.",
     notes_title:"Notatki. Edukacja",
     edu1_period:"2022 do dziś", edu1_body:"Informatyka techniczna (inż.), Systemy informatyczne w medycynie. Planowane ukończenie: styczeń 2027.",
-    edu2_period:"2018 do czerwca 2022", edu2_body:"Technik informatyk (technikum), specjalizacja: sieci i systemy komputerowe. Ukończone w czerwcu 2022, w tym staż IT w Szpitalu św. Łukasza.",
+    edu2_period:"2018 do czerwca 2022", edu2_body:"Technik informatyk (technikum), specjalizacja: sieci i systemy komputerowe, ze stażem IT w Szpitalu św. Łukasza.",
     mail_title:"Mail", lbl_to:"Do", lbl_subject:"Temat", lbl_message:"Wiadomość",
     ph_subject:"Porozmawiajmy", ph_message:"Cześć Robert, ...",
     btn_send:"Wyślij", btn_copy:"Kopiuj e-mail",
