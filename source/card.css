@@ -670,3 +670,16 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 .edu .crs .ent>p{grid-column:1;align-self:end;}
 .edu .crs .ent>.lnk{grid-column:2;align-self:end;margin-top:0;}
 @container card (max-height:600px){.edu .tl{height:54px;} .edu .crs3{gap:10px 22px;} .xp.edu{gap:8px;}}
+/* ---------- the highlighter: a hovered row is marked the way the notes mark their first words ---------- */
+.toc button .t,.links a .t{background:linear-gradient(transparent 30%,color-mix(in srgb,var(--spot) 62%,transparent) 30% 90%,transparent 90%) 0 0/0 100% no-repeat;padding:0 3px;margin-left:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .3s cubic-bezier(.3,.7,.3,1);}
+.toc button:hover,.toc button:focus-visible,.links a:hover,.links a:focus-visible{background:none;color:var(--ink);}
+.toc button:hover .t,.toc button:focus-visible .t,.links a:hover .t,.links a:focus-visible .t{background-size:100% 100%;}
+.toc button:hover::before,.toc button:hover+button::before,.links a:hover::before,.links a:hover+a::before,.toc button:hover:last-child::after,.links a:hover:last-child::after{opacity:1;}
+.toc button .t{flex:0 1 auto;}
+/* skills: the highlighter goes over what the intro says is used the most */
+.sk .chip.hl i{font-style:normal;background:linear-gradient(transparent 34%,color-mix(in srgb,var(--spot) 62%,transparent) 34% 92%,transparent 92%) 0 0/100% 100% no-repeat;padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.card.fresh .sk .chip.hl i{background-size:0 100%;}
+@keyframes swipe{from{background-size:0 100%;}to{background-size:100% 100%;}}
+.card.draw .sk .chip.hl i{animation:swipe .34s cubic-bezier(.3,.7,.3,1) backwards .95s;}
+/* on dark paper a marker would drown the pale ink, so there it only runs under the words, as in the notes */
+:is(body.night,body.wine,body.umber) :is(.sk .chip.hl i,.toc button .t,.links a .t){background-image:linear-gradient(transparent 70%,color-mix(in srgb,var(--spot) 70%,transparent) 70% 94%,transparent 94%);}
