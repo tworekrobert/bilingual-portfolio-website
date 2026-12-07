@@ -687,6 +687,44 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
   .edu .crs3{grid-template-columns:1fr;gap:12px;}
   .xp.edu{overflow:auto;} .xp.edu .grid4{flex:none;overflow:visible;} .xp.edu .tl{flex:none;}
 }
+/* ---------- pen notes in the margin ---------- */
+.ann{position:absolute;display:flex;align-items:flex-end;gap:2px;pointer-events:none;color:color-mix(in srgb,var(--ink) 82%,var(--stock));z-index:2;}
+.ann .t{font:400 26px/1 "Biro","Hand",cursive;white-space:nowrap;rotate:-3deg;}
+.ann svg{width:58px;height:44px;flex:none;overflow:visible;}
+.ann path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+/* backstory: above the step grid, the arrow drops onto it */
+.seq{position:relative;}
+.ann-seq{right:2%;bottom:calc(100% + 2px);flex-direction:row-reverse;align-items:flex-start;}
+.ann-seq svg{rotate:8deg;margin-top:12px;}
+/* skills: a ring round the first thing listed, the note under the group */
+.sk .ring{position:relative;}
+.sk .ring::before{content:"";position:absolute;inset:-8px -12px -7px -12px;background:currentColor;opacity:.8;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+.skl .sk:first-child{position:relative;overflow:visible;}
+.ann-cs{position:relative;display:flex;margin:6px 0 0 18px;width:max-content;}
+.ann-cs .t{margin-bottom:4px;}
+/* education: over the end of the line */
+.ann-tl{right:52px;top:30px;flex-direction:row-reverse;align-items:flex-start;}
+.ann-tl svg{width:46px;height:36px;margin:-18px 0 0 2px;}
+.ann-tl .t{font-size:24px;}
+/* contact: under the buttons, pointing back up at Send */
+.ann-send{position:relative;display:flex;margin:-4px 0 0 34px;width:max-content;}
+.ann-send .t{margin-bottom:2px;}
+/* drawn in after the card lands, like the dividers */
+.card.fresh .ann path{stroke-dasharray:1;stroke-dashoffset:1;} .card.fresh .ann .t{clip-path:inset(-12px 100% -12px 0);}
+.card.fresh .tl>.ann,.card.draw .tl>.ann{clip-path:none;animation:none;}
+@keyframes annline{to{stroke-dashoffset:0;}}
+.card.draw .ann path{stroke-dasharray:1;stroke-dashoffset:1;animation:annline .45s cubic-bezier(.4,.4,.3,1) forwards 1.05s;}
+.card.draw .ann .t{animation:pen .6s cubic-bezier(.3,.5,.3,1) both .55s;}
+.card.fresh .sk .ring::before{clip-path:inset(0 100% 0 0);}
+.card.draw .sk .ring::before{animation:pen .5s cubic-bezier(.3,.5,.3,1) both .4s;}
+/* small cards: the margin is gone, so are the notes */
+@container card (max-width:660px){.ann{display:none;}}
+@container card (max-height:430px){.ann-send{display:none;}}
+@container card (max-width:879px) or (max-height:539px){.ann-cs{display:none;}}
+/* ---------- the backs are notebook pages: a dot grid ---------- */
+.face.back{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--rule) 85%,var(--ink)) 1.1px,transparent 1.6px) 14px 14px/24px 24px,var(--stock);}
 /* short cards: the intro repeats the two entries below it, so it goes first */
 @container card (min-width:661px) and (max-height:579px){.xp.edu>.lead{display:none;}}
 
@@ -1246,7 +1284,7 @@ function seqRows(){
 }
 function beatLabel(){return IC(beating?'pause':'play')+`<span class="sw"><span${beating?' class="off"':''}>${T('beat_play')}</span><span${beating?'':' class="off"'}>${T('beat_stop')}</span></span>`;}
 function musicFront(){
- return `<div class="bd mus"><div class="tx"><p style="font:400 clamp(19px,2.7cqw,25px)/1.28 var(--disp)">${I18N[LANG].about_p}</p></div><div class="seq"><div class="seqs">${seqRows()}</div><div class="seqbar"><button class="btn" data-beat>${beatLabel()}</button><button class="btn line" data-clear>${T('beat_clear')}</button><button class="btn line" data-bpm aria-label="Tempo">${BPM} bpm</button><span class="lab">${T('beat_p')}</span></div></div></div>`;
+ return `<div class="bd mus"><div class="tx"><p style="font:400 clamp(19px,2.7cqw,25px)/1.28 var(--disp)">${I18N[LANG].about_p}</p></div><div class="seq">${ann('seq','down')}<div class="seqs">${seqRows()}</div><div class="seqbar"><button class="btn" data-beat>${beatLabel()}</button><button class="btn line" data-clear>${T('beat_clear')}</button><button class="btn line" data-bpm aria-label="Tempo">${BPM} bpm</button><span class="lab">${T('beat_p')}</span></div></div></div>`;
 }
 function projFront(w){
  const L=I18N[LANG],sh=w.shots&&w.shots[w.id==='pharmacy'?Math.min(1,w.shots.length-1):0];
@@ -1281,7 +1319,7 @@ function expBack(){return noteBack('exp');}
 /* September 2018 to January 2027, the dates the card already states; "today" is worked out from the clock */
 function timeline(){
  const A0=2018.67,A1=2027.04,at=y=>((y-A0)/(A1-A0)*100).toFixed(1)+'%',d=new Date(),now=Math.min(A1,Math.max(A0,d.getFullYear()+d.getMonth()/12)),mid=2022.5;
- return `<div class="tl" aria-hidden="true"><i class="seg s2" style="left:0;width:${at(mid)}"></i><i class="seg s1" style="left:${at(mid)};width:${at(A0+now-mid)}"></i><i class="seg s0" style="left:${at(now)};width:${at(A0+A1-now)}"></i><b style="left:0">2018</b><b style="left:${at(mid)}">2022</b><b class="e" style="left:100%">2027</b>${now<A1-.4?`<b class="now" style="left:${at(now)}">${LANG==='pl'?'dziś':'today'}</b>`:''}</div>`;
+ return `<div class="tl" aria-hidden="true"><i class="seg s2" style="left:0;width:${at(mid)}"></i><i class="seg s1" style="left:${at(mid)};width:${at(A0+now-mid)}"></i><i class="seg s0" style="left:${at(now)};width:${at(A0+A1-now)}"></i><b style="left:0">2018</b><b style="left:${at(mid)}">2022</b><b class="e" style="left:100%">2027</b>${ann('tl','ne')}${now<A1-.4?`<b class="now" style="left:${at(now)}">${LANG==='pl'?'dziś':'today'}</b>`:''}</div>`;
 }
 const COURSES=[
  {t:{en:'Building with the Claude API',pl:'Building with the Claude API'},by:'Anthropic, Claude Academy',d:{en:'November 2026',pl:'Listopad 2026'},url:'https://academy.claude.com/verify/e94ecc8ad92d1d2fc50581a33dac08c3'},
@@ -1294,13 +1332,18 @@ function eduFront(){
  return `<div class="bd xp edu"><p class="lead">${T('edu_intro')}</p><div class="grid4">${it.map(x=>`<div class="ent"><span class="period">${esc(x[0])}</span><h4 class="mid">${esc(x[1])}</h4><p>${esc(x[2])}</p></div>`).join('')}</div>${courses()}${timeline()}</div>`;
 }
 function eduBack(){return noteBack('edu');}
+/* pen notes in the margin: a short handwritten line and an arrow to what it is about */
+const ANN={seq:{en:'click a few squares',pl:'kliknij kilka kratek'},cs:{en:'most of my projects',pl:'większość moich projektów'},
+ tl:{en:'thesis defence',pl:'obrona pracy'},send:{en:'opens your mail app',pl:'otwiera program pocztowy'}};
+const ARR={down:'M6 4 C 30 6, 52 18, 58 44 M48 34 L58 45 L64 31',up:'M60 46 C 40 44, 14 34, 8 6 M2 18 L8 5 L17 16',ne:'M4 40 C 22 43, 42 36, 55 13 M44 17 L56 11 L58 24'};
+function ann(k,a){return `<span class="ann ann-${k}" aria-hidden="true"><svg viewBox="0 0 66 50"><path pathLength="1" d="${ARR[a]}"/></svg><span class="t">${ANN[k][LANG]}</span></span>`;}
 function skillsFront(){
- return `<div class="bd skl"><p class="lead">${T('skills_intro')}</p><div class="grid4">${groups('skills').map(g=>`<div class="sk"><span class="lab">${esc(g.t)}</span>${g.v.split(', ').map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`).join('')}</div></div>`;
+ return `<div class="bd skl"><p class="lead">${T('skills_intro')}</p><div class="grid4">${groups('skills').map((g,gi)=>`<div class="sk"><span class="lab">${esc(g.t)}</span>${g.v.split(', ').map((s,j)=>`<span class="chip">${!gi&&!j?`<span class="ring">${esc(s)}</span>`:esc(s)}</span>`).join('')}${gi?'':ann('cs','up')}</div>`).join('')}</div></div>`;
 }
 function skillsBack(){return noteBack('skills');}
 function contactFront(){
  const L=I18N[LANG],cv=LANG==='pl'?'Robert-Tworek-CV-PL.pdf':'Robert-Tworek-CV-EN.pdf';
- return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div></div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a><a href="${cv}" target="_blank" rel="noopener">${IC('cv')}${T('cv_l')}<small>${T('cv_s')}</small></a></div></div>`;
+ return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div>${ann('send','up')}</div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a><a href="${cv}" target="_blank" rel="noopener">${IC('cv')}${T('cv_l')}<small>${T('cv_s')}</small></a></div></div>`;
 }
 /* ---------- render + layout ---------- */
 const deckEl=$('#cards'),deck=$('#deck'),rail=$('#rail');

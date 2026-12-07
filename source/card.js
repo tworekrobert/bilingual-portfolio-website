@@ -196,7 +196,7 @@ function seqRows(){
 }
 function beatLabel(){return IC(beating?'pause':'play')+`<span class="sw"><span${beating?' class="off"':''}>${T('beat_play')}</span><span${beating?'':' class="off"'}>${T('beat_stop')}</span></span>`;}
 function musicFront(){
- return `<div class="bd mus"><div class="tx"><p style="font:400 clamp(19px,2.7cqw,25px)/1.28 var(--disp)">${I18N[LANG].about_p}</p></div><div class="seq"><div class="seqs">${seqRows()}</div><div class="seqbar"><button class="btn" data-beat>${beatLabel()}</button><button class="btn line" data-clear>${T('beat_clear')}</button><button class="btn line" data-bpm aria-label="Tempo">${BPM} bpm</button><span class="lab">${T('beat_p')}</span></div></div></div>`;
+ return `<div class="bd mus"><div class="tx"><p style="font:400 clamp(19px,2.7cqw,25px)/1.28 var(--disp)">${I18N[LANG].about_p}</p></div><div class="seq">${ann('seq','down')}<div class="seqs">${seqRows()}</div><div class="seqbar"><button class="btn" data-beat>${beatLabel()}</button><button class="btn line" data-clear>${T('beat_clear')}</button><button class="btn line" data-bpm aria-label="Tempo">${BPM} bpm</button><span class="lab">${T('beat_p')}</span></div></div></div>`;
 }
 function projFront(w){
  const L=I18N[LANG],sh=w.shots&&w.shots[w.id==='pharmacy'?Math.min(1,w.shots.length-1):0];
@@ -231,7 +231,7 @@ function expBack(){return noteBack('exp');}
 /* September 2018 to January 2027, the dates the card already states; "today" is worked out from the clock */
 function timeline(){
  const A0=2018.67,A1=2027.04,at=y=>((y-A0)/(A1-A0)*100).toFixed(1)+'%',d=new Date(),now=Math.min(A1,Math.max(A0,d.getFullYear()+d.getMonth()/12)),mid=2022.5;
- return `<div class="tl" aria-hidden="true"><i class="seg s2" style="left:0;width:${at(mid)}"></i><i class="seg s1" style="left:${at(mid)};width:${at(A0+now-mid)}"></i><i class="seg s0" style="left:${at(now)};width:${at(A0+A1-now)}"></i><b style="left:0">2018</b><b style="left:${at(mid)}">2022</b><b class="e" style="left:100%">2027</b>${now<A1-.4?`<b class="now" style="left:${at(now)}">${LANG==='pl'?'dziś':'today'}</b>`:''}</div>`;
+ return `<div class="tl" aria-hidden="true"><i class="seg s2" style="left:0;width:${at(mid)}"></i><i class="seg s1" style="left:${at(mid)};width:${at(A0+now-mid)}"></i><i class="seg s0" style="left:${at(now)};width:${at(A0+A1-now)}"></i><b style="left:0">2018</b><b style="left:${at(mid)}">2022</b><b class="e" style="left:100%">2027</b>${ann('tl','ne')}${now<A1-.4?`<b class="now" style="left:${at(now)}">${LANG==='pl'?'dziś':'today'}</b>`:''}</div>`;
 }
 const COURSES=[
  {t:{en:'Building with the Claude API',pl:'Building with the Claude API'},by:'Anthropic, Claude Academy',d:{en:'November 2026',pl:'Listopad 2026'},url:'https://academy.claude.com/verify/e94ecc8ad92d1d2fc50581a33dac08c3'},
@@ -244,13 +244,18 @@ function eduFront(){
  return `<div class="bd xp edu"><p class="lead">${T('edu_intro')}</p><div class="grid4">${it.map(x=>`<div class="ent"><span class="period">${esc(x[0])}</span><h4 class="mid">${esc(x[1])}</h4><p>${esc(x[2])}</p></div>`).join('')}</div>${courses()}${timeline()}</div>`;
 }
 function eduBack(){return noteBack('edu');}
+/* pen notes in the margin: a short handwritten line and an arrow to what it is about */
+const ANN={seq:{en:'click a few squares',pl:'kliknij kilka kratek'},cs:{en:'most of my projects',pl:'większość moich projektów'},
+ tl:{en:'thesis defence',pl:'obrona pracy'},send:{en:'opens your mail app',pl:'otwiera program pocztowy'}};
+const ARR={down:'M6 4 C 30 6, 52 18, 58 44 M48 34 L58 45 L64 31',up:'M60 46 C 40 44, 14 34, 8 6 M2 18 L8 5 L17 16',ne:'M4 40 C 22 43, 42 36, 55 13 M44 17 L56 11 L58 24'};
+function ann(k,a){return `<span class="ann ann-${k}" aria-hidden="true"><svg viewBox="0 0 66 50"><path pathLength="1" d="${ARR[a]}"/></svg><span class="t">${ANN[k][LANG]}</span></span>`;}
 function skillsFront(){
- return `<div class="bd skl"><p class="lead">${T('skills_intro')}</p><div class="grid4">${groups('skills').map(g=>`<div class="sk"><span class="lab">${esc(g.t)}</span>${g.v.split(', ').map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`).join('')}</div></div>`;
+ return `<div class="bd skl"><p class="lead">${T('skills_intro')}</p><div class="grid4">${groups('skills').map((g,gi)=>`<div class="sk"><span class="lab">${esc(g.t)}</span>${g.v.split(', ').map((s,j)=>`<span class="chip">${!gi&&!j?`<span class="ring">${esc(s)}</span>`:esc(s)}</span>`).join('')}${gi?'':ann('cs','up')}</div>`).join('')}</div></div>`;
 }
 function skillsBack(){return noteBack('skills');}
 function contactFront(){
  const L=I18N[LANG],cv=LANG==='pl'?'Robert-Tworek-CV-PL.pdf':'Robert-Tworek-CV-EN.pdf';
- return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div></div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a><a href="${cv}" target="_blank" rel="noopener">${IC('cv')}${T('cv_l')}<small>${T('cv_s')}</small></a></div></div>`;
+ return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div>${ann('send','up')}</div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a><a href="${cv}" target="_blank" rel="noopener">${IC('cv')}${T('cv_l')}<small>${T('cv_s')}</small></a></div></div>`;
 }
 /* ---------- render + layout ---------- */
 const deckEl=$('#cards'),deck=$('#deck'),rail=$('#rail');
