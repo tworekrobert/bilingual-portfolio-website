@@ -631,3 +631,5 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
   .edu .crs3{grid-template-columns:1fr;gap:12px;}
   .xp.edu{overflow:auto;} .xp.edu .grid4{flex:none;overflow:visible;} .xp.edu .tl{flex:none;}
 }
+/* short cards: the intro repeats the two entries below it, so it goes first */
+@container card (min-width:661px) and (max-height:579px){.xp.edu>.lead{display:none;}}
