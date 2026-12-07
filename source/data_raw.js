@@ -4,19 +4,19 @@ const I18N={
     ctx_tidy:"Tidy windows", ctx_terminal:"New Terminal", ctx_theme:"Toggle Light/Dark Aero",
     ctx_lang:"Switch language", ctx_facts:"Plain text view", ctx_about:"About Robert",
     sticky_h:"Now",
-    sticky_p_before:"Finishing my B.Eng. thesis, graduating February 2027.",
+    sticky_p_before:"Finishing my B.Eng. thesis, graduating January 2027.",
     sticky_p_after:"Feel free to say hi.",
-    vol_ui:"Interface sounds", welcome_h:"Hey, quick thing before you dive in", welcome_p:"If you're short on time, there's a clean plain-text summary of everything. Or feel free to just explore the desktop as-is.", welcome_btn1:"Show me the plain text view", welcome_btn2:"I'll explore the desktop", about_h:"Backstory", mn_about:"About Robert", mn_cv:"Résumé...", mn_contact:"Contact...", mn_projects:"Projects", mn_tidy:"Tidy windows", about_p:"Before code, it was music, and not just as a hobby: I made beats in FL Studio, sold them online, talked with artists and ran my own store. Plugins made me curious how software works, which led me to C# and desktop apps. Now I'm building an audio analysis app.",
+    vol_ui:"Interface sounds", welcome_h:"Hey, quick thing before you dive in", welcome_p:"If you're short on time, there's a clean plain-text summary of everything. Or feel free to just explore the desktop as-is.", welcome_btn1:"Show me the plain text view", welcome_btn2:"I'll explore the desktop", about_h:"Backstory", mn_about:"About Robert", mn_cv:"Résumé...", mn_contact:"Contact...", mn_projects:"Projects", mn_tidy:"Tidy windows", about_p:"Before code, it was music, and not just as a hobby: I made beats in FL Studio, sold them online, talked with artists and ran my own store. Plugins made me curious how software works, which led me to C# and desktop apps. My engineering thesis is an audio analysis app.",
     avail_h:"Now", avail_p:"Final semester, finishing my thesis and building a few things on the side.",
     dicon_resume:"Resume", dicon_github:"GitHub",
     widget_title:"WHAT I BUILD WITH", w1:".NET backend", w2:"Testing & delivery", w3:"Frontend & desktop",
     finder_title:"Robert Tworek",
     f_welcome:"Welcome",
     w_hi:"Hi, I'm Robert", w_sub:"Junior C#/.NET developer / Wrocław, Poland",
-    w_p1:"My name's Robert. I'm in my final semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis and graduating in <b>February 2027</b>. I work mostly with AI and .NET.",
+    w_p1:"My name's Robert. I'm in my final semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis and graduating in <b>January 2027</b>. I work mostly with AI and .NET.",
     w_p2:"Funny thing is, it all started with music. I spent years making beats in FL Studio, and it was more than a hobby: I sold them online, talked with artists and ran my own online store. At some point the plugins got way more interesting than the beats: how they actually worked, what was going on under the hood. That curiosity is what pulled me into <b>C# and .NET</b>, and from there into building web and desktop apps.",
-    w_p3:"These days I mostly build backends with ASP.NET Core and PostgreSQL and desktop apps with Avalonia, and I like having real tests behind my code. I recently did a short internship at KODA.AI (chatbot testing and workflow automation), and on the side I'm building a desktop app for audio signal analysis and visualization, so the music never really left.",
-    w_c1:"Graduating Feb 2027", w_c2:"Wrocław, Poland", w_c3:"AI / .NET", w_c4:"Polish / English (B2)",
+    w_p3:"These days I mostly build backends with ASP.NET Core and PostgreSQL and desktop apps with Avalonia, and I like having real tests behind my code. I recently did a short internship at KODA.AI (chatbot testing and workflow automation), and for my engineering thesis I built a desktop app for audio signal analysis and visualization, so the music never really left.",
+    w_c1:"Graduating Jan 2027", w_c2:"Wrocław, Poland", w_c3:"AI / .NET", w_c4:"Polish / English (B2)",
     w_b1:"See my projects", w_b2:"Open my CV", w_b3:"Say hi",
     w_hint:"This whole thing works like a little desktop: drag the windows around, try the terminal, put some music on, or press Ctrl+K to jump anywhere.",
     p1_title:"Order Flow Management System",
@@ -29,7 +29,7 @@ const I18N={
     p3_desc:"Team-built desktop system: sales, prescriptions, batch inventory, deliveries, audit.",
     p3_why:"Strong focus on the relational model, constraints and views doing the consistency work, not application code.",
     notes_title:"Notes. Education",
-    edu1_period:"2022 to present", edu1_body:"Technical Computer Science (B.Eng.), Information Systems in Medicine. Expected graduation: February 2027.",
+    edu1_period:"2022 to present", edu1_body:"Technical Computer Science (B.Eng.), Information Systems in Medicine. Expected graduation: January 2027.",
     edu2_period:"2018 to June 2022", edu2_body:"IT Technician, specializing in computer networks and systems. Graduated June 2022, including an IT internship at St. Luke's Hospital.",
     mail_title:"Mail", lbl_to:"To", lbl_subject:"Subject", lbl_message:"Message",
     ph_subject:"Let's talk", ph_message:"Hi Robert, ...",
@@ -51,7 +51,7 @@ const I18N={
     sg3_t:"Testing & DevOps", sg3_note:"multi-level testing, containerization and CI: xUnit / Testcontainers / Playwright / Docker / GitHub Actions",
     sg4_t:"Technical background", sg4_note:"university projects, systems & networking, data analysis: Python/Django / Java / C++ / SQL / Linux / TCP/IP / Microsoft 365 / Excel",
     how_body:"I start by understanding the process, users and data model. I separate backend, database and interface responsibilities, verify key scenarios with unit, integration or E2E tests, and care about clear documentation, demo data and a repeatable project startup.",
-    f_edu1_sub:"2022 to present / Technical Computer Science, B.Eng. (expected graduation: February 2027)",
+    f_edu1_sub:"2022 to present / Technical Computer Science, B.Eng. (expected graduation: January 2027)",
     f_edu1_body:"Specialization: Information Systems in Medicine. Programming, databases, information systems, networking, testing, technical and project documentation.",
     f_edu2_sub:"2018 to June 2022 / IT Technician diploma",
     f_edu2_body:"Specialization: computer networks and systems administration. Coursework covered computer systems, networking, peripheral devices, database fundamentals and website development, alongside Microsoft 365 tools. Completed a hands-on IT internship at St. Luke's Hospital in Bolesławiec, supporting on-site infrastructure and end-user systems.",
@@ -99,19 +99,19 @@ const I18N={
     ctx_tidy:"Uporządkuj okna", ctx_terminal:"Nowy terminal", ctx_theme:"Przełącz jasny/ciemny Aero",
     ctx_lang:"Zmień język", ctx_facts:"Widok tekstowy", ctx_about:"O mnie",
     sticky_h:"Teraz",
-    sticky_p_before:"Kończę pracę inżynierską, obrona w lutym 2027.",
+    sticky_p_before:"Kończę pracę inżynierską, obrona w styczniu 2027.",
     sticky_p_after:"Śmiało, napisz do mnie.",
-    vol_ui:"Dźwięki interfejsu", welcome_h:"Zanim zaczniesz, jedna rzecz", welcome_p:"Jeśli masz mało czasu, jest czytelne podsumowanie w formie zwykłego tekstu. Możesz też po prostu rozejrzeć się po pulpicie.", welcome_btn1:"Pokaż mi widok tekstowy", welcome_btn2:"Chcę rozejrzeć się po pulpicie", about_h:"Historia", mn_about:"O Robercie", mn_cv:"CV...", mn_contact:"Kontakt...", mn_projects:"Projekty", mn_tidy:"Uporządkuj okna", about_p:"Zanim był kod, była muzyka, i to nie tylko hobbystycznie: robiłem bity w FL Studio, sprzedawałem je online, rozmawiałem z artystami i prowadziłem własny sklep. Wtyczki zaciekawiły mnie tym, jak działa oprogramowanie, i tak trafiłem do C#. Teraz buduję aplikację do analizy audio.",
+    vol_ui:"Dźwięki interfejsu", welcome_h:"Zanim zaczniesz, jedna rzecz", welcome_p:"Jeśli masz mało czasu, jest czytelne podsumowanie w formie zwykłego tekstu. Możesz też po prostu rozejrzeć się po pulpicie.", welcome_btn1:"Pokaż mi widok tekstowy", welcome_btn2:"Chcę rozejrzeć się po pulpicie", about_h:"Historia", mn_about:"O Robercie", mn_cv:"CV...", mn_contact:"Kontakt...", mn_projects:"Projekty", mn_tidy:"Uporządkuj okna", about_p:"Zanim był kod, była muzyka, i to nie tylko hobbystycznie: robiłem bity w FL Studio, sprzedawałem je online, rozmawiałem z artystami i prowadziłem własny sklep. Wtyczki zaciekawiły mnie tym, jak działa oprogramowanie, i tak trafiłem do C#. Moja praca inżynierska to aplikacja do analizy audio.",
     avail_h:"Teraz", avail_p:"Ostatni semestr, kończę pracę dyplomową i buduję kilka rzeczy po godzinach.",
     dicon_resume:"CV", dicon_github:"GitHub",
     widget_title:"W CZYM PRACUJĘ", w1:"Backend .NET", w2:"Testy i wdrożenia", w3:"Frontend i desktop",
     finder_title:"Robert Tworek",
     f_welcome:"Start",
     w_hi:"Cześć, jestem Robert", w_sub:"Junior C#/.NET developer / Wrocław",
-    w_p1:"Nazywam się Robert. Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej, kończę pracę inżynierską i bronię się w <b>lutym 2027</b>. Zajmuję się głównie AI i .NET.",
+    w_p1:"Nazywam się Robert. Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej, kończę pracę inżynierską i bronię się w <b>styczniu 2027</b>. Zajmuję się głównie AI i .NET.",
     w_p2:"Co zabawne, wszystko zaczęło się od muzyki. Latami robiłem bity w FL Studio i to było coś więcej niż hobby: sprzedawałem je online, rozmawiałem z artystami i prowadziłem własny sklep internetowy. W pewnym momencie wtyczki zaczęły mnie ciekawić bardziej niż same bity: jak to właściwie działa, co dzieje się pod maską. Ta ciekawość wciągnęła mnie w <b>C# i .NET</b>, a potem w tworzenie aplikacji webowych i desktopowych.",
-    w_p3:"Dziś najczęściej piszę backendy w ASP.NET Core z PostgreSQL i aplikacje desktopowe w Avalonii, a za kodem lubię mieć porządne testy. Niedawno odbyłem krótki staż w KODA.AI (testowanie chatbotów i automatyzacja procesów), a po godzinach buduję aplikację desktopową do analizy i wizualizacji sygnału audio, więc muzyka tak naprawdę nigdy nie odeszła.",
-    w_c1:"Obrona: luty 2027", w_c2:"Wrocław", w_c3:"AI / .NET", w_c4:"polski / angielski (B2)",
+    w_p3:"Dziś najczęściej piszę backendy w ASP.NET Core z PostgreSQL i aplikacje desktopowe w Avalonii, a za kodem lubię mieć porządne testy. Niedawno odbyłem krótki staż w KODA.AI (testowanie chatbotów i automatyzacja procesów), a w pracy inżynierskiej zbudowałem aplikację desktopową do analizy i wizualizacji sygnału audio, więc muzyka tak naprawdę nigdy nie odeszła.",
+    w_c1:"Obrona: styczeń 2027", w_c2:"Wrocław", w_c3:"AI / .NET", w_c4:"polski / angielski (B2)",
     w_b1:"Zobacz moje projekty", w_b2:"Otwórz CV", w_b3:"Napisz do mnie",
     w_hint:"Całość działa jak mały pulpit: przeciągaj okna, zajrzyj do terminala, puść muzykę albo wciśnij Ctrl+K, żeby przejść gdziekolwiek.",
     p1_title:"Order Flow Management System",
@@ -124,7 +124,7 @@ const I18N={
     p3_desc:"System desktopowy zespołowy: sprzedaż, recepty, magazyn partii, dostawy, audyt.",
     p3_why:"Mocny nacisk na model relacyjny, spójność pilnowana przez ograniczenia i widoki, nie kod aplikacji.",
     notes_title:"Notatki. Edukacja",
-    edu1_period:"2022 do dziś", edu1_body:"Informatyka techniczna (inż.), Systemy informatyczne w medycynie. Planowane ukończenie: luty 2027.",
+    edu1_period:"2022 do dziś", edu1_body:"Informatyka techniczna (inż.), Systemy informatyczne w medycynie. Planowane ukończenie: styczeń 2027.",
     edu2_period:"2018 do czerwca 2022", edu2_body:"Technik informatyk (technikum), specjalizacja: sieci i systemy komputerowe. Ukończone w czerwcu 2022, w tym staż IT w Szpitalu św. Łukasza.",
     mail_title:"Mail", lbl_to:"Do", lbl_subject:"Temat", lbl_message:"Wiadomość",
     ph_subject:"Porozmawiajmy", ph_message:"Cześć Robert, ...",
@@ -146,7 +146,7 @@ const I18N={
     sg3_t:"Testy i DevOps", sg3_note:"testy na kilku poziomach, konteneryzacja i CI: xUnit / Testcontainers / Playwright / Docker / GitHub Actions",
     sg4_t:"Zaplecze techniczne", sg4_note:"projekty uczelniane, sieci, analiza danych: Python/Django / Java / C++ / SQL / Linux / TCP/IP / Microsoft 365 / Excel",
     how_body:"Zaczynam od zrozumienia procesu, użytkowników i modelu danych. Rozdzielam odpowiedzialności backendu, bazy i interfejsu, weryfikuję kluczowe scenariusze testami, i dbam o czytelną dokumentację oraz powtarzalne uruchomienie projektu.",
-    f_edu1_sub:"2022 do dziś / Informatyka techniczna, inż. (planowane ukończenie: luty 2027)",
+    f_edu1_sub:"2022 do dziś / Informatyka techniczna, inż. (planowane ukończenie: styczeń 2027)",
     f_edu1_body:"Specjalność: Systemy informatyczne w medycynie. Programowanie, bazy danych, systemy informatyczne, sieci, testowanie, dokumentacja techniczna i projektowa.",
     f_edu2_sub:"2018 do czerwca 2022 / Technik informatyk (dyplom technikum)",
     f_edu2_body:"Specjalność: administrowanie sieciami i systemami komputerowymi. Program obejmował systemy komputerowe, sieci, urządzenia peryferyjne, podstawy baz danych i tworzenie stron, a także narzędzia Microsoft 365. Odbyłem praktyczny staż IT w Szpitalu św. Łukasza w Bolesławcu, wspierając lokalną infrastrukturę i systemy użytkowników.",
@@ -256,22 +256,22 @@ const NOTES=[
   html:(L,l)=>l==='pl'?`<span class="period">zanim był kod</span><h4>Najpierw była muzyka</h4>
     <p>Przez lata robiłem bity w FL Studio. Nie tylko dla siebie: sprzedawałem je online, rozmawiałem z artystami i prowadziłem własny sklep internetowy. To była prawdziwa praca z klientami, ofertą i sprzedażą.</p>
     <p>W którymś momencie pluginy zrobiły się ciekawsze niż same beaty: jak one naprawdę działają i co dzieje się pod maską.</p>
-    <p>Ta ciekawość wciągnęła mnie w C# i .NET, a potem w tworzenie aplikacji webowych i desktopowych. Dziś buduję aplikację desktopową do analizy i wizualizacji sygnału audio.</p>`
+    <p>Ta ciekawość wciągnęła mnie w C# i .NET, a potem w tworzenie aplikacji webowych i desktopowych. W pracy inżynierskiej zbudowałem aplikację desktopową do analizy i wizualizacji sygnału audio.</p>`
    :`<span class="period">before code</span><h4>It started with music</h4>
     <p>I spent years making beats in FL Studio, and not just for myself: I sold them online, talked with artists and ran my own online store. It was real work with customers, an offer and sales.</p>
     <p>At some point the plugins got more interesting than the beats: how they actually work and what's going on under the hood.</p>
-    <p>That curiosity pulled me into C# and .NET, and from there into building web and desktop apps. Right now I'm working on a desktop app for audio signal analysis and visualization.</p>`},
+    <p>That curiosity pulled me into C# and .NET, and from there into building web and desktop apps. For my engineering thesis I built a desktop app for audio signal analysis and visualization.</p>`},
  {id:'skills',t:{en:'Skills',pl:'Umiejętności'},sub:{en:'stack',pl:'stack'},
   html:(L,l)=>{ const G=l==='pl'?[['Tworzenie aplikacji','C#/.NET, ASP.NET Core, Avalonia UI, React, TypeScript, Next.js, Django, Java, Python'],['Bazy danych i backend','PostgreSQL, MySQL, SQLite, SQL, Entity Framework Core, ODBC, MediatR, REST APIs'],['Testowanie i wdrażanie','Playwright, xUnit, Testcontainers, GitHub Actions, Docker Compose, Git/GitHub, dokumentacja'],['AI, automatyzacja i systemy','Prompt engineering, Porównywanie modeli językowych, Testowanie chatbotów i voicebotów, n8n, Jira, Slack, integracje API, Windows, Linux, TCP/IP']]
       :[['Application development','C#/.NET, ASP.NET Core, Avalonia UI, React, TypeScript, Next.js, Django, Java, Python'],['Databases and backend','PostgreSQL, MySQL, SQLite, SQL, Entity Framework Core, ODBC, MediatR, REST APIs'],['Testing and delivery','Playwright, xUnit, Testcontainers, GitHub Actions, Docker Compose, Git/GitHub, documentation'],['AI, automation and systems','Prompt engineering, LLM comparison, Chatbot and voicebot testing, n8n, API integrations, Jira, Slack, Windows, Linux, TCP/IP']];
     return G.map(([h,t])=>`<h4>${h}</h4><p>${t}</p>`).join(''); }},
  {id:'now',t:{en:'Now',pl:'Teraz'},sub:{en:'right now',pl:'teraz'},
   html:(L,l)=>l==='pl'?`<span class="period">listopad 2026</span><h4>Co robię teraz</h4>
-    <ul><li>Ostatni semestr informatyki technicznej na Politechnice Wrocławskiej, obrona pracy inżynierskiej w lutym 2027.</li>
-    <li>Buduję aplikację desktopową do analizy i wizualizacji sygnału audio.</li></ul>
+    <ul><li>Ostatni semestr informatyki technicznej na Politechnice Wrocławskiej, obrona pracy inżynierskiej w styczniu 2027.</li>
+    <li>Praca inżynierska: aplikacja desktopowa do analizy i wizualizacji sygnału audio.</li></ul>
     <div class="nact"><button class="btn btn-send" data-nmail>Napisz do mnie</button></div>`
    :`<span class="period">November 2026</span><h4>What I'm up to</h4>
-    <ul><li>Final semester of Technical Computer Science at Wrocław University of Science and Technology; thesis defence in February 2027.</li>
-    <li>Building a desktop app for audio signal analysis and visualization.</li></ul>
+    <ul><li>Final semester of Technical Computer Science at Wrocław University of Science and Technology; thesis defence in January 2027.</li>
+    <li>Engineering thesis: a desktop app for audio signal analysis and visualization.</li></ul>
     <div class="nact"><button class="btn btn-send" data-nmail>Write to me</button></div>`}
 ];
