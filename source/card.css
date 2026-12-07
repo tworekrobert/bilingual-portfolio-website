@@ -638,44 +638,44 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
  background:linear-gradient(97deg,currentColor 0 30%,color-mix(in srgb,currentColor 74%,var(--stock)) 44%,currentColor 58% 82%,color-mix(in srgb,currentColor 78%,var(--stock)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .ann svg{width:58px;height:44px;flex:none;overflow:visible;}
 .ann path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
-/* backstory: a brace over all sixteen steps, the note above it */
-.seqann{align-items:end;margin-bottom:-4px;}
-.ann-seq{position:relative;grid-column:2/-1;flex-direction:column-reverse;align-items:center;gap:0;}
-.ann-seq svg{width:100%;height:14px;}
-.ann-seq path{vector-effect:non-scaling-stroke;stroke-width:2;}
-.ann-seq .t{rotate:-1.5deg;margin-bottom:3px;}
-/* skills: what the projects are written in, and what the job is */
+/* the arrows of these notes are drawn by pens() into one svg over the card */
+.face>svg.pens{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3;color:color-mix(in srgb,var(--ink) 82%,var(--stock));}
+.pens path{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
+/* backstory: the note sits over the grid, its arrows go to a few of the empty squares */
+.seqann{position:relative;height:62px;margin-bottom:-6px;}
+.ann-seq{position:absolute;left:30%;top:0;}
+.ann-seq .t{rotate:-2deg;}
+/* skills: one note, two rings: what the projects are written in and what the job is */
 .sk .ring{position:relative;}
-.sk .ring::before{content:"";position:absolute;inset:-8px -12px -7px -12px;background:currentColor;opacity:.8;pointer-events:none;
- -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
- mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 38 1 6 8 4 23 C 3 38 52 42 84 38 C 112 34 119 22 112 12 C 104 3 76 2 58 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
-.skl .sk:nth-child(-n+2){position:relative;overflow:visible;}
-.ann-cs,.ann-ai{position:relative;display:flex;width:max-content;}
-.ann-cs{margin:6px 0 0 18px;} .ann-cs .t{margin-bottom:4px;}
-.ann-ai{margin:10px 0 0 64px;align-items:flex-start;} .ann-ai svg{position:absolute;left:-58px;top:6px;width:52px;height:46px;} .ann-ai .t{rotate:2deg;}
-/* education: the January point is ringed and the note points into the ring */
+.sk .ring::before{content:"";position:absolute;inset:-8px -13px -7px -13px;background:currentColor;opacity:.8;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M74 5 C 48 3 26 3 14 7 C 3 11 2 32 13 37 C 30 43 82 43 104 38 C 118 34 119 13 108 8 C 98 4 80 3 60 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M74 5 C 48 3 26 3 14 7 C 3 11 2 32 13 37 C 30 43 82 43 104 38 C 118 34 119 13 108 8 C 98 4 80 3 60 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+.sk:nth-child(4) .ring::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M44 6 C 70 3 94 3 106 7 C 118 11 119 31 107 37 C 88 43 36 43 15 38 C 2 34 2 13 12 8 C 22 4 42 3 62 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M44 6 C 70 3 94 3 106 7 C 118 11 119 31 107 37 C 88 43 36 43 15 38 C 2 34 2 13 12 8 C 22 4 42 3 62 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");}
+.skl .sk:nth-child(1),.skl .sk:nth-child(4){position:relative;overflow:visible;}
+.ann-cs{position:relative;display:flex;width:max-content;margin:14px 0 0 40px;}
+/* education: January is ringed, the note is written left of the year and points into the ring */
 .tl .jan{position:absolute;top:-6px;width:38px;height:38px;translate:-50% 0;background:currentColor;color:color-mix(in srgb,var(--ink) 82%,var(--stock));pointer-events:none;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M24 4 C 10 2 3 12 5 23 C 7 34 22 38 31 31 C 39 24 37 9 26 6 C 22 5 17 6 14 8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M24 4 C 10 2 3 12 5 23 C 7 34 22 38 31 31 C 39 24 37 9 26 6 C 22 5 17 6 14 8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
-.ann-tl{right:22px;top:26px;flex-direction:row-reverse;align-items:flex-start;}
-.ann-tl svg{width:40px;height:34px;margin:-22px 0 0 2px;}
-.ann-tl .t{font-size:24px;}
+.ann-tl{right:104px;top:38px;}
+.ann-tl .t{font-size:24px;rotate:-2deg;}
 /* contact: under the buttons, pointing back up at Send */
 .ann-send{position:relative;display:flex;margin:-4px 0 0 34px;width:max-content;}
 .ann-send .t{margin-bottom:2px;}
 /* drawn in after the card lands, like the dividers */
-.card.fresh .ann path{stroke-dasharray:1;stroke-dashoffset:1;} .card.fresh .ann .t,.card.fresh .tl>.jan{clip-path:inset(-12px 100% -12px 0);}
+.card.fresh :is(.ann,.pens) path{stroke-dasharray:1;stroke-dashoffset:1;} .card.fresh .ann .t,.card.fresh .tl>.jan{clip-path:inset(-12px 100% -12px 0);}
 .card.fresh .tl>.ann,.card.draw .tl>.ann{clip-path:none;animation:none;}
 @keyframes annline{to{stroke-dashoffset:0;}}
-.card.draw .ann path{stroke-dasharray:1;stroke-dashoffset:1;animation:annline .45s cubic-bezier(.4,.4,.3,1) forwards 1.05s;}
+.card.draw :is(.ann,.pens) path{stroke-dasharray:1;stroke-dashoffset:1;animation:annline .45s cubic-bezier(.4,.4,.3,1) forwards 1.05s;}
 .card.draw .ann .t{animation:pen .6s cubic-bezier(.3,.5,.3,1) both .55s;}
 .card.draw .tl>.jan{animation:pen .4s cubic-bezier(.3,.5,.3,1) both .35s;}
 .card.fresh .sk .ring::before{clip-path:inset(0 100% 0 0);}
 .card.draw .sk .ring::before{animation:pen .5s cubic-bezier(.3,.5,.3,1) both .4s;}
 /* small cards: the margin is gone, so are the notes */
-@container card (max-width:660px){.ann,.tl .jan{display:none;}}
+@container card (max-width:660px){.ann,.tl .jan,.seqann{display:none;}}
 @container card (max-height:430px){.ann-send{display:none;}}
-@container card (max-width:879px) or (max-height:539px){.ann-cs,.ann-ai{display:none;}}
+@container card (max-width:879px) or (max-height:539px){.ann-cs,.sk .ring::before{display:none;}}
 /* short cards: the intro repeats the two entries below it, so it goes first */
 @container card (min-width:601px) and (max-height:549px){.xp.edu>.lead{display:none;}}
 /* ---------- paper that has been handled ----------
@@ -721,3 +721,6 @@ body .note .w:nth-child(17n+10){-webkit-text-stroke:.45px currentColor;}
 .note.writing p:nth-child(3n+2) b{background-size:0 100%,0 100%;}
 .note.writing.lit p:nth-child(3n+2) b{background-size:42% 100%,100% 100%;}
 .note.writing.lit p:nth-child(3n+1) b{background-size:97% 100%;}
+/* a ringed skill keeps its separator outside the ring */
+body .sk .chip:has(>.ring):not(:last-child)::after{margin-left:1.05em;}
+@container card (max-width:879px) or (max-height:539px){body .sk .chip:has(>.ring):not(:last-child)::after{margin-left:.4em;}}
