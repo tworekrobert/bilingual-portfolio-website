@@ -637,3 +637,36 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 :is(.toc button,.links a,.does li,.chips .chip,.ent,.sk)::before{left:var(--li,0px);right:var(--ri,0px);}
 :is(.toc button,.links a,.does li,.chips .chip):nth-child(3n+2){--li:2px;--ri:5px;} :is(.toc button,.links a,.does li,.chips .chip):nth-child(3n){--li:-1px;--ri:1px;} :is(.toc button,.links a,.does li,.chips .chip):nth-child(4n+1){--ri:3px;}
 .sk:nth-child(2n),.ent:nth-child(2n){--li:3px;--ri:-2px;}
+/* ---------- small cards: every repo and certificate is its own little card, taped onto the big one ---------- */
+.more .grid4,.edu .crs3{--gap:22px;}
+.more .ent,.edu .crs .ent{--r:-.7deg;position:relative;padding:13px 16px 14px;background:var(--panel);border-radius:9px 11px 10px 12px;box-shadow:1px 1px 0 var(--edge),2px 2px 0 var(--edge),4px 5px 0 color-mix(in srgb,var(--ink) 13%,transparent);rotate:var(--r);overflow:visible;transition:translate .42s cubic-bezier(.3,1.6,.5,1),rotate .42s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;}
+.more .ent:nth-child(4n+2),.edu .crs .ent:nth-child(3n+2){--r:.6deg;} .more .ent:nth-child(4n+3),.edu .crs .ent:nth-child(3n){--r:-.25deg;} .more .ent:nth-child(4n){--r:.85deg;} .more .ent:nth-child(5n){--r:-1deg;}
+.more .ent::before,.edu .crs .ent::before{display:none;}
+.more .ent::after,.edu .crs .ent::after{content:"";position:absolute;top:-7px;left:var(--tx,40%);width:58px;height:17px;background:color-mix(in srgb,var(--spot) 62%,transparent);rotate:var(--tr,-3deg);box-shadow:0 1px 0 rgba(0,0,0,.06);pointer-events:none;}
+.more .ent:nth-child(3n+2)::after,.edu .crs .ent:nth-child(3n+2)::after{--tx:18%;--tr:4deg;} .more .ent:nth-child(3n)::after,.edu .crs .ent:nth-child(3n)::after{--tx:62%;--tr:-1.5deg;}
+@media (hover:hover){
+ .more .ent:hover,.edu .crs .ent:hover,.more .ent:focus-within,.edu .crs .ent:focus-within{translate:0 -4px;rotate:0deg;box-shadow:1px 1px 0 var(--edge),2px 2px 0 var(--edge),7px 10px 0 color-mix(in srgb,var(--ink) 11%,transparent);}
+}
+.more .grid4{padding:12px 14px 14px 4px;gap:var(--gap) 30px;}
+.edu .crs3{padding:8px 6px 6px 0;gap:var(--gap) 26px;}
+.edu .crs .ent{padding:11px 14px 12px;}
+/* the first time the card is seen they are dealt onto it one after another */
+@keyframes dealt{0%{opacity:0;translate:var(--fx,18px) -26px;rotate:calc(var(--r) + 7deg);scale:1.06;}
+ 14%{opacity:1;}
+ 60%{translate:0 2px;rotate:calc(var(--r) - 1.2deg);scale:.985;}
+ 82%{translate:0 0;rotate:calc(var(--r) + .3deg);scale:1.005;}
+ 100%{translate:0 0;rotate:var(--r);scale:1;}}
+.card.fresh :is(.more .ent,.edu .crs .ent){opacity:0;}
+.card.draw :is(.more .ent,.edu .crs .ent){animation:dealt .5s cubic-bezier(.35,.6,.35,1) backwards;animation-delay:calc(160ms + var(--n,0)*80ms);}
+.card.draw :is(.more .ent,.edu .crs .ent)::after{animation:tape .2s ease-out backwards;animation-delay:calc(520ms + var(--n,0)*80ms);}
+.more .ent:nth-child(2n),.edu .crs .ent:nth-child(2n){--fx:-16px;}
+@media (prefers-reduced-motion:reduce){.card.draw :is(.more .ent,.edu .crs .ent){animation:none;}}
+.edu .crs3{padding:6px 6px 4px 0;gap:14px 24px;}
+.edu .crs .ent{padding:9px 13px 10px;} .edu .crs .ent p{margin-top:2px;} .edu .crs .lnk{margin-top:4px;}
+.edu .crs{gap:4px;}
+.more .grid4{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:30px;}
+.edu .crs .ent{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-content:start;}
+.edu .crs .ent>.period,.edu .crs .ent>h4{grid-column:1/-1;}
+.edu .crs .ent>p{grid-column:1;align-self:end;}
+.edu .crs .ent>.lnk{grid-column:2;align-self:end;margin-top:0;}
+@container card (max-height:600px){.edu .tl{height:54px;} .edu .crs3{gap:10px 22px;} .xp.edu{gap:8px;}}
