@@ -679,8 +679,7 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 /* short cards: the intro repeats the two entries below it, so it goes first */
 @container card (min-width:601px) and (max-height:549px){.xp.edu>.lead{display:none;}}
 /* ---------- paper that has been handled ----------
-   every card is a little toned where hands held it: a soft patch, darker edges, and on some a faint ring
-   where something was put down on it. Where it sits changes from card to card, so no two look alike. */
+   every card is a little toned where hands held it: a soft patch and darker edges. Where it sits changes from card to card, so no two look alike. */
 .face{--tone:color-mix(in srgb,var(--edge) 34%,transparent);--edge2:color-mix(in srgb,var(--edge) 46%,transparent);
  --paper:radial-gradient(55% 45% at var(--sx,88%) var(--sy,8%),var(--tone),transparent 72%),
   radial-gradient(38% 30% at var(--bx,6%) var(--by,96%),color-mix(in srgb,var(--edge) 22%,transparent),transparent 70%),
@@ -691,11 +690,6 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 .card:nth-child(4n+1) .face.back{--sx:30%;--sy:4%;}
 /* the backs are notebook pages: a dot grid under the toning */
 .face.back{background:var(--paper),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--rule) 85%,var(--ink)) 1.1px,transparent 1.6px) 14px 14px/24px 24px,var(--stock);}
-/* a mug was put down on a few of them once */
-.card:nth-child(5n+3) .face.back::before,.card:nth-child(7n+1) .face.front::before{content:"";position:absolute;width:150px;height:150px;right:7%;bottom:9%;border-radius:50%;pointer-events:none;
- background:radial-gradient(closest-side,transparent 86%,color-mix(in srgb,var(--edge) 55%,transparent) 90%,transparent 93%,color-mix(in srgb,var(--edge) 26%,transparent) 97%,transparent);
- -webkit-mask:conic-gradient(from 40deg,#000 0 62%,#0004 70%,#000 78% 100%);mask:conic-gradient(from 40deg,#000 0 62%,#0004 70%,#000 78% 100%);rotate:-14deg;}
-.card:nth-child(7n+1) .face.front::before{right:auto;left:-38px;bottom:auto;top:-30px;opacity:.75;}
 /* ---------- handwriting that was actually written ---------- */
 /* pressure: some words come out lighter, some heavier, and they don't all sit on the same line */
 .note .w:nth-child(9n+4){opacity:.8;}
