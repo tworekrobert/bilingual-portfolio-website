@@ -7,14 +7,10 @@ WORK.forEach(w=>{w.shots=SHOTS[w.id]||null;w.hard=HARD[w.id]||null;w.live=LIVE[w
 const UI={
  en:{nav_cover:'Hi!',nav_music:'Backstory',nav_exp:'Experience',nav_skills:'Skills',nav_contact:'Contact',turn:'Turn over',turnback:'Turn back',prev:'Previous card',next:'Next card',toc:'Contents',
   beat_play:'Play beat',beat_stop:'Stop',kick:'Kick',snare:'Snare',hat:'Hat',beat_p:'<span class="ph">Click or drag to add steps. Right-click or drag with the right button to erase.</span><span class="pt">Drag to add steps. Start on a filled square to erase.</span> It is a step sequencer, the same idea as in FL Studio where all of this started.',
-  cv_open:'Open my CV',cv_title:'My CV',cv_date:'Updated November 2026',cv_dl:'Download PDF',cv_pl:'Polish version',cv_en:'English version',cv_back:'Put it back',
-  stamp:'Portfolio',deal_hint:'Click or tap to deal',stamp_sub:'Final semester · AI / .NET',hi1:'Hi! :)',hi2:"I'm Robert.",intro:"I'm an AI and .NET developer from Wrocław, Poland.",say_hi:'Say hi',copied:'Email copied',sent:'Opening your mail app',no_music:'Music files not found',exp_h:'Experience and education',now_h:'Right now',cv_l:'Resume',cv_s:'PDF',
-  text_view:'No nonsense switch',lang_btn:'Language switch',lights_off:'Light switch',lights_on:'Light switch',day:'Day',night:'Night',facts_back:'Back to the deck',music_play:'Play music',music_pause:'Pause music',role_k:'AI + .NET Developer',how_h:'How I work',story:'The story',stack:'Stack',hi_p:'A portfolio of what I build.',lang_to:'Switch to Polish',theme_to:'Switch day / night'},
+  stamp:'Portfolio',deal_hint:'Click or tap to deal',stamp_sub:'Final semester · AI / .NET',hi1:'Hi! :)',hi2:"I'm Robert.",intro:"I'm an AI and .NET developer from Wrocław, Poland.",say_hi:'Say hi',copied:'Email copied',sent:'Opening your mail app',no_music:'Music files not found',exp_h:'Experience and education',now_h:'Right now',text_view:'No nonsense switch',lang_btn:'Language switch',lights_off:'Light switch',lights_on:'Light switch',day:'Day',night:'Night',facts_back:'Back to the deck',music_play:'Play music',music_pause:'Pause music',role_k:'AI + .NET Developer',how_h:'How I work',story:'The story',stack:'Stack',hi_p:'A portfolio of what I build.',lang_to:'Switch to Polish',theme_to:'Switch day / night'},
  pl:{nav_cover:'Cześć!',nav_music:'Historia',nav_exp:'Doświadczenie',nav_skills:'Umiejętności',nav_contact:'Kontakt',turn:'Odwróć',turnback:'Odwróć z powrotem',prev:'Poprzednia karta',next:'Następna karta',toc:'Spis',
   beat_play:'Odtwórz bit',beat_stop:'Stop',kick:'Stopa',snare:'Werbel',hat:'Hi-hat',beat_p:'<span class="ph">Kliknij lub przeciągnij, aby dodać kroki. Prawy przycisk (też z przeciąganiem) usuwa.</span><span class="pt">Przeciągaj, aby dodać kroki. Zacznij od zapełnionego kwadratu, aby usuwać.</span> To sekwencer krokowy, ten sam pomysł co w FL Studio, od którego wszystko się zaczęło.',
-  cv_open:'Otwórz moje CV',cv_title:'Moje CV',cv_date:'Aktualizacja: listopad 2026',cv_dl:'Pobierz PDF',cv_pl:'Wersja polska',cv_en:'Wersja angielska',cv_back:'Odłóż',
-  stamp:'Portfolio',deal_hint:'Kliknij, aby rozdać',stamp_sub:'Ostatni semestr · AI / .NET',hi1:'Cześć! :)',hi2:'Jestem Robert.',intro:'Jestem developerem AI i .NET z Wrocławia.',say_hi:'Napisz do mnie',copied:'Skopiowano adres',sent:'Otwieram program pocztowy',no_music:'Nie znaleziono plików z muzyką',exp_h:'Doświadczenie i edukacja',now_h:'Teraz',cv_l:'CV',cv_s:'PDF',
-  text_view:'Przełącznik bez ściemy',lang_btn:'Zmiana języka',lights_off:'Włącznik światła',lights_on:'Włącznik światła',day:'Dzień',night:'Noc',facts_back:'Wróć do kart',music_play:'Włącz muzykę',music_pause:'Zatrzymaj muzykę',role_k:'AI + .NET Developer',how_h:'Jak pracuję',story:'Historia',stack:'Stack',hi_p:'Portfolio rzeczy, które buduję.',lang_to:'Przełącz na angielski',theme_to:'Przełącz dzień / noc'}};
+  stamp:'Portfolio',deal_hint:'Kliknij, aby rozdać',stamp_sub:'Ostatni semestr · AI / .NET',hi1:'Cześć! :)',hi2:'Jestem Robert.',intro:'Jestem developerem AI i .NET z Wrocławia.',say_hi:'Napisz do mnie',copied:'Skopiowano adres',sent:'Otwieram program pocztowy',no_music:'Nie znaleziono plików z muzyką',exp_h:'Doświadczenie i edukacja',now_h:'Teraz',text_view:'Przełącznik bez ściemy',lang_btn:'Zmiana języka',lights_off:'Włącznik światła',lights_on:'Włącznik światła',day:'Dzień',night:'Noc',facts_back:'Wróć do kart',music_play:'Włącz muzykę',music_pause:'Zatrzymaj muzykę',role_k:'AI + .NET Developer',how_h:'Jak pracuję',story:'Historia',stack:'Stack',hi_p:'Portfolio rzeczy, które buduję.',lang_to:'Przełącz na angielski',theme_to:'Przełącz dzień / noc'}};
 ['en','pl'].forEach(l=>Object.assign(I18N[l],UI[l]));
 const CP={
  analyzer:{
@@ -107,7 +103,7 @@ const MORE=[
   d:{en:"A vaccination planner for a primary care clinic: schedules, reminders, coverage reports and HL7 FHIR export. My solo semester project, 37 xUnit tests, runs with one docker compose up.",pl:"Planer szczepień dla przychodni POZ: kalendarze, przypomnienia, raporty wyszczepialności i eksport do HL7 FHIR. Mój samodzielny projekt semestralny, 37 testów xUnit, uruchamiany jednym docker compose up."}},
  {id:'portfolio',name:{en:'Bilingual Portfolio Website',pl:'Dwujęzyczna strona portfolio'},kind:'k_personal',stack:'Next.js, React, TypeScript, Tailwind CSS, Vercel',
   link:'https://portfoliotworekrobert.vercel.app',lk:'live',
-  d:{en:"The site you may have seen before this one. Next.js, with Polish and English versions, a live list of my GitHub repos and downloadable CVs.",pl:"Strona, którą mogłeś widzieć przed tą. Next.js, wersje po polsku i angielsku, lista moich repozytoriów z GitHuba na żywo i CV do pobrania."}},
+  d:{en:"The site you may have seen before this one. Next.js, with Polish and English versions and a live list of my GitHub repos.",pl:"Strona, którą mogłeś widzieć przed tą. Next.js, wersje po polsku i angielsku oraz lista moich repozytoriów z GitHuba na żywo."}},
  {id:'tsp',name:{en:'TSP Algorithms Benchmark',pl:'Porównanie algorytmów TSP'},kind:'k_academic',stack:'C++17/20, TSPLIB, CSV, Makefile',
   link:'https://github.com/tworekrobert/tsp-algorithms-benchmark',lk:'repo',
   d:{en:"Four stages of comparing ways to solve the travelling salesman problem, from brute force to a genetic algorithm, with timings, charts and CSV results. All in C++.",pl:"Cztery etapy porównywania sposobów rozwiązania problemu komiwojażera, od przeglądu zupełnego po algorytm genetyczny, z czasami, wykresami i wynikami w CSV. Całość w C++."}},
@@ -119,8 +115,8 @@ const MORE=[
   d:{en:"A restaurant run as separate processes talking over TCP: clients, waiters, a restocker and a live Swing window. Java, for the operating systems course.",pl:"Restauracja jako osobne procesy rozmawiające przez TCP: klienci, kelnerzy, uzupełnianie zapasów i okno Swing na żywo. Java, na kurs systemów operacyjnych."}}
 ];
 const BK={
- cover:{en:["<b>About me.</b> I'm in my last semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis. I graduate in January 2027 and I work mostly with AI and .NET.","I recently spent 160 hours at KODA.AI on a production chatbot and voicebot platform: tuning intents and knowledge-base content, testing bots against real client scenarios, comparing language models and building n8n automations.","I mostly write backends in ASP.NET Core with PostgreSQL, and desktop apps in Avalonia. I like having real tests behind my code. I speak Polish and English (B2).","For my engineering thesis I built a desktop app for audio signal analysis and visualization, so the music never really left."],
-        pl:["<b>O mnie.</b> Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej i kończę pracę inżynierską. Bronię się w styczniu 2027 i zajmuję się głównie AI i .NET.","Niedawno przez 160 godzin pracowałem w KODA.AI na produkcyjnej platformie chatbotów i voicebotów: dostrajałem intencje i bazy wiedzy, testowałem boty na prawdziwych scenariuszach klientów, porównywałem modele językowe i budowałem automatyzacje w n8n.","Najczęściej piszę backendy w ASP.NET Core z PostgreSQL i aplikacje desktopowe w Avalonii. Lubię mieć za kodem prawdziwe testy. Mówię po polsku i po angielsku (B2).","W pracy inżynierskiej zbudowałem aplikację desktopową do analizy i wizualizacji sygnału audio, więc muzyka tak naprawdę nigdy nie odeszła."]},
+ cover:{en:["<b>About me.</b> I'm in my last semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis. I graduate in January 2027 and I work mostly with AI and .NET.","I recently spent 160 hours at KODA.AI on a production chatbot and voicebot platform: tuning intents and knowledge-base content, testing bots against real client scenarios, comparing language models and building n8n automations.","I mostly write backends in ASP.NET Core with PostgreSQL, and desktop apps in Avalonia. I like having real tests behind my code.","For my engineering thesis I built a desktop app for audio signal analysis and visualization, so the music never really left."],
+        pl:["<b>O mnie.</b> Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej i kończę pracę inżynierską. Bronię się w styczniu 2027 i zajmuję się głównie AI i .NET.","Niedawno przez 160 godzin pracowałem w KODA.AI na produkcyjnej platformie chatbotów i voicebotów: dostrajałem intencje i bazy wiedzy, testowałem boty na prawdziwych scenariuszach klientów, porównywałem modele językowe i budowałem automatyzacje w n8n.","Najczęściej piszę backendy w ASP.NET Core z PostgreSQL i aplikacje desktopowe w Avalonii. Lubię mieć za kodem prawdziwe testy.","W pracy inżynierskiej zbudowałem aplikację desktopową do analizy i wizualizacji sygnału audio, więc muzyka tak naprawdę nigdy nie odeszła."]},
  music:{en:["<b>For me it started with music.</b> I spent years making <s>music</s> beats in FL Studio, and not only for myself: I sold them online, talked with artists and ran my own online store. It was real work with customers, an offer and sales.","At some point the plugins got more interesting than the beats. I wanted to know how they <ins>actually</ins> work and what's going on under the hood.","That curiosity pulled me into C# and .NET, and from there into building web and desktop apps. For my engineering thesis I built a desktop app for audio signal analysis and visualization."],
         pl:["<b>U mnie zaczęło się od muzyki.</b> Przez lata robiłem <s>muzykę</s> bity w FL Studio i nie tylko dla siebie: sprzedawałem je online, rozmawiałem z artystami i prowadziłem własny sklep internetowy. To była prawdziwa praca z klientami, ofertą i sprzedażą.","W pewnym momencie wtyczki zrobiły się ciekawsze niż same bity. Chciałem wiedzieć, jak <ins>naprawdę</ins> działają i co dzieje się pod maską.","Ta ciekawość wciągnęła mnie w C# i .NET, a potem w tworzenie aplikacji webowych i desktopowych. W pracy inżynierskiej zbudowałem aplikację desktopową do analizy i wizualizacji sygnału audio."]},
  exp:{en:["<b>Talkie.ai, since November 2026.</b> I work remotely as a Prompt Engineer. Talkie builds AI agents for healthcare: voice and chat agents that answer patient calls and messages for clinics in the US. I write, test and improve the prompts these agents run on, go through real conversations to find where an agent gets things wrong, and check changes before they reach patients.","<b>KODA.AI, September and October 2026.</b> A 160-hour internship as a Generative Prompt Engineer intern. I worked on KODA's conversational AI platform: testing chatbots and voicebots, validating prompts and knowledge bases, and checking how conversations flow. I compared language models on response quality, consistency and fit for client use cases, and wrote up what I found as QA documentation. I also designed an R&amp;D analyzer that finds where a voicebot fails customers, so the bot can be retrained. I also built and tested n8n workflows and API integrations that automate business processes, and documented how they work and what they need to be deployed. I delivered tasks against requirements, kept track of my progress and took the team's feedback on board.","<b>St. Luke's Hospital in Bolesławiec, May 2021.</b> A 160-hour placement as an IT support intern, part of my IT technician qualification. I helped the hospital's IT team with their day-to-day technical tasks: setting up PCs and helping with hardware, peripherals and basic troubleshooting."],
@@ -187,7 +183,7 @@ function coverFront(){
  const chips=[L.w_c1,L.w_c4].map(c=>`<span class="chip">${c}</span>`).join('');
  const grp={};const fp=CARDS.findIndex(c=>c.hash&&c.hash.startsWith('project/'));grp[fp]=T('g_main');grp[CARDS.findIndex(c=>c.id==='music')]=T('g_me');
  const toc=CARDS.map((c,i)=>i?(grp[i]?`<div class="grp">${grp[i]}</div>`:'')+`<button data-go="${i}"><span class="t">${esc(c.title)}</span></button>`:'').join('');
- return `<div class="bd cover"><div class="left"><div><h1 class="name"><span>${T('hi1')}</span><span>${T('hi2')}</span></h1><p class="role">${T('intro')}</p></div><div class="sticker" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${T('cv_open')}: ${T('stamp')}"${stuckAt()}><span>${T('stamp')}<small>${T('stamp_sub')}</small></span></div></div><nav class="toc" aria-label="${T('toc')}">${toc}</nav></div>`;
+ return `<div class="bd cover"><div class="left"><div><h1 class="name"><span>${T('hi1')}</span><span>${T('hi2')}</span></h1><p class="role">${T('intro')}</p></div><div class="sticker"${stuckAt()}><span>${T('stamp')}<small>${T('stamp_sub')}</small></span></div></div><nav class="toc" aria-label="${T('toc')}">${toc}</nav></div>`;
 }
 function coverBack(){return noteBack('cover');}
 const pat={kick:[0,3,8,10,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
@@ -255,8 +251,8 @@ function skillsFront(){
 }
 function skillsBack(){return noteBack('skills');}
 function contactFront(){
- const L=I18N[LANG],cv=LANG==='pl'?'Robert-Tworek-CV-PL.pdf':'Robert-Tworek-CV-EN.pdf';
- return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div class="fld"><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><span class="lined"><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></span></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div>${ann('send','up')}</div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a><a href="${cv}" target="_blank" rel="noopener">${IC('cv')}${T('cv_l')}<small>${T('cv_s')}</small></a></div></div>`;
+ const L=I18N[LANG];
+ return `<div class="bd con"><div class="form"><div><h2 class="big">${T('say_hi')}</h2><p class="sub">${T('say_sub')}</p></div><div class="fld"><label for="c-sub">${L.lbl_subject}</label><input id="c-sub" placeholder="${esc(L.ph_subject)}" autocomplete="off"></div><div style="flex:1;display:flex;flex-direction:column;min-height:0"><label for="c-msg">${L.lbl_message}</label><span class="lined"><textarea id="c-msg" placeholder="${esc(L.ph_message)}"></textarea></span></div><div class="acts" style="margin:0"><button class="btn" id="c-send">${IC('mail')}${L.btn_send}</button><button class="btn line" id="c-copy">${L.btn_copy}</button></div>${ann('send','up')}</div><div class="links"><a href="mailto:rtworek24@gmail.com">${IC('mail')}rtworek24@gmail.com</a><a href="https://github.com/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('github')}GitHub<small>tworekrobert</small></a><a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener noreferrer">${IC('linkedin')}LinkedIn<small>tworekrobert</small></a></div></div>`;
 }
 /* ---------- render + layout ---------- */
 const deckEl=$('#cards'),deck=$('#deck'),rail=$('#rail');
@@ -495,64 +491,9 @@ function stamp(){
  ta.parentNode.style.position='relative';ta.parentNode.appendChild(d);
  const b=B[cur];if(b)setTimeout(()=>{b.vy+=120;b.vr+=4;wake();},150);
 }
-/* ---------- the CV: the sticker sits on a folder, the folder holds the CV. Clicking it pulls the page out from under the first card ---------- */
-const cvs=document.createElement('div');cvs.id='cvs';cvs.setAttribute('role','dialog');cvs.setAttribute('aria-modal','true');
-cvs.innerHTML='<div class="cvwrap"><div class="cvpage"><img alt="" decoding="async"></div><div class="cvnote"><h3></h3><p class="when"></p><a class="btn" data-cvd target="_blank" rel="noopener"></a><button class="btn line" data-cvl></button><button class="btn line" data-cvx></button></div></div>';
-document.body.appendChild(cvs);
-let cvL=null,cvBusy=false;
-function cvFill(){
- const f=cvL==='pl'?'PL':'EN',img=$('.cvpage img',cvs);
- img.src='cv-'+f+'.webp';img.alt='CV, Robert Tworek ('+(cvL==='pl'?'PL':'EN')+')';
- const d=$('[data-cvd]',cvs);d.href='Robert-Tworek-CV-'+f+'.pdf';d.setAttribute('download','Robert-Tworek-CV-'+f+'.pdf');d.innerHTML=IC('doc')+'<span>'+T('cv_dl')+'</span>';
- $('[data-cvl]',cvs).innerHTML=IC('globe')+'<span>'+T(cvL==='pl'?'cv_en':'cv_pl')+'</span>';
- $('h3',cvs).textContent=T('cv_title');$('.when',cvs).textContent=T('cv_date');$('[data-cvx]',cvs).innerHTML=IC('g-close')+'<span>'+T('cv_back')+'</span>';
- cvs.setAttribute('aria-label',T('cv_title'));
-}
-function cvFrom(){const st=$('.card[aria-hidden=false] .sticker')||$('.sticker'),pg=$('.cvpage',cvs).getBoundingClientRect();if(!st)return{x:0,y:200};const r=st.getBoundingClientRect();return{x:r.left+r.width/2-(pg.left+pg.width/2),y:r.top+r.height/2-(pg.top+pg.height/2)};}
-async function openCV(){
- if(cvBusy||cvs.classList.contains('show'))return;cvBusy=true;stopBeat();
- cvL=LANG;cvFill();const img=$('.cvpage img',cvs);
- try{await Promise.race([img.decode(),new Promise(r=>setTimeout(r,700))]);}catch(_){}
- cvs.classList.add('show');paper('open');cvPre(cvL==='pl'?'en':'pl');
- const pg=$('.cvpage',cvs),nt=$('.cvnote',cvs);
- if(PHYS){
-  const o=cvFrom();
-  cvs.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
-  pg.animate([{transform:`translate(${o.x}px,${o.y}px) rotate(-9deg) scale(.22)`,opacity:0},{opacity:1,offset:.14},{transform:'translate(0,-10px) rotate(1.4deg) scale(1.012)',offset:.68},{transform:'translate(0,2px) rotate(-.4deg) scale(.998)',offset:.86},{transform:'none'}],{duration:640,easing:'cubic-bezier(.3,.62,.3,1)'});
-  nt.animate([{transform:'translate(90px,30px) rotate(9deg)',opacity:0},{opacity:1,offset:.3},{transform:'translate(-4px,-3px) rotate(1.3deg)',offset:.75},{transform:'none'}],{duration:480,delay:300,easing:'cubic-bezier(.3,.62,.3,1)',fill:'backwards'});
-  const b=B[cur];if(b){b.vy+=160;b.vr-=6;wake();}
- }
- setTimeout(()=>{$('[data-cvd]',cvs).focus({preventScroll:true});cvBusy=false;},PHYS?320:0);
-}
-/* the page is turned over to the other language: it lifts, goes edge-on, and only then shows the other side */
-function cvPre(l){const im=new Image();im.src='cv-'+(l==='pl'?'PL':'EN')+'.webp';return Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);}
-async function cvTurn(){
- if(cvBusy)return;cvBusy=true;const nx=cvL==='pl'?'en':'pl',pg=$('.cvpage',cvs);
- await cvPre(nx);paper('flip');
- if(!PHYS){cvL=nx;cvFill();cvBusy=false;return;}
- const a=pg.animate([{transform:'none'},{transform:'translateY(-16px) rotateY(90deg) scale(1.03)'}],{duration:230,easing:'cubic-bezier(.45,0,.8,.45)',fill:'forwards'});
- await a.finished;cvL=nx;cvFill();
- const b=pg.animate([{transform:'translateY(-16px) rotateY(-90deg) scale(1.03)'},{transform:'translateY(3px) rotateY(5deg) scale(.995)',offset:.72},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.6,.3,1)'});
- a.cancel();await b.finished.catch(()=>{});cvBusy=false;
-}
-function closeCV(){
- if(cvBusy||!cvs.classList.contains('show'))return;cvBusy=true;paper('close');
- const done=()=>{cvs.classList.remove('show');cvBusy=false;const st=$('.card[aria-hidden=false] .sticker');if(st)st.focus({preventScroll:true});};
- if(!PHYS){done();return;}
- const o=cvFrom(),pg=$('.cvpage',cvs);
- $('.cvnote',cvs).animate([{transform:'none',opacity:1},{transform:'translate(70px,40px) rotate(8deg)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'});
- const a=pg.animate([{transform:'none'},{transform:'translate(0,-8px) rotate(.8deg)',offset:.22},{transform:`translate(${o.x}px,${o.y}px) rotate(-8deg) scale(.22)`,opacity:0}],{duration:430,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'});
- cvs.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:430,fill:'forwards'});
- a.onfinish=()=>{done();cvs.getAnimations({subtree:true}).forEach(x=>x.cancel());const b=B[cur];if(b){b.vy-=110;wake();}};
-}
-cvs.addEventListener('click',e=>{
- if(e.target.closest('[data-cvx]')||!e.target.closest('.cvpage,.cvnote')){closeCV();return;}
- if(e.target.closest('[data-cvl]')){cvTurn();return;}
- if(e.target.closest('.cvpage')){window.open($('[data-cvd]',cvs).href,'_blank','noopener');}
-});
 /* ---------- events ---------- */
 deck.addEventListener('click',e=>{
- if(e.target.closest('.sticker')){if(!stkMoved)openCV();return;}
+ if(e.target.closest('.sticker'))return;
  const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}
  if(e.target.closest('[data-flip]')){toggleFlip();return;}
  const z=e.target.closest('[data-zoom]');if(z){const [p,n]=z.dataset.zoom.split(':');zoomOpen(p,+n);return;}
@@ -566,9 +507,7 @@ deck.addEventListener('click',e=>{
 });
 rail.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);});
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-deck.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sticker')){e.preventDefault();e.stopPropagation();openCV();}});
 addEventListener('keydown',e=>{
- if(cvs.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeCV();}else if(e.key==='Tab'){const f=$$('a,button',cvs),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}e.stopPropagation();return;}
  if(lb.classList.contains('show')){if(e.key==='Escape')zoomClose();else if(e.key==='ArrowRight')zoomStep(1);else if(e.key==='ArrowLeft')zoomStep(-1);return;}
  if(facts.classList.contains('show')){if(e.key==='Escape')closeFacts();return;}
  if(/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName))return;
@@ -602,7 +541,7 @@ function buildFacts(){
  wrap.insertAdjacentHTML('beforeend',`<h1>Robert Tworek</h1><p>${T('intro')}</p>
  <h2>${T('g_me')}</h2>${notes('cover').replace('<p><b>About me.</b> ','<p>').replace('<p><b>O mnie.</b> ','<p>')}<h3>${T('nav_music')}</h3>${notes('music')}<h3>${T('nav_exp')}</h3>${notes('exp')}<h3>${T('nav_edu')}</h3>${notes('edu')}<h3>${T('nav_skills')}</h3>${notes('skills')}
  <h2>${T('g_main')}</h2>${proj}<h2>${T('nav_more')}</h2>${more}
- <h2>${T('nav_contact')}</h2><p><a href="mailto:rtworek24@gmail.com">rtworek24@gmail.com</a> / <a href="https://github.com/tworekrobert" target="_blank" rel="noopener">github.com/tworekrobert</a> / <a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener">linkedin.com/in/tworekrobert</a> / <a href="Robert-Tworek-CV-${LANG==='pl'?'PL':'EN'}.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>`);
+ <h2>${T('nav_contact')}</h2><p><a href="mailto:rtworek24@gmail.com">rtworek24@gmail.com</a> / <a href="https://github.com/tworekrobert" target="_blank" rel="noopener">github.com/tworekrobert</a> / <a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener">linkedin.com/in/tworekrobert</a></p>`);
 }
 function openFacts(){buildFacts();paper('open');facts.classList.add('show');facts.scrollTop=0;$('.back',facts).focus();}
 function closeFacts(){paper('close');facts.classList.remove('show');}
