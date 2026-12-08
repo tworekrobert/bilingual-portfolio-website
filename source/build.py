@@ -24,6 +24,8 @@ html=f'''<!doctype html>
 <meta property="og:image" content="https://portfoliotworekrobert.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#b4501f">
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments);}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
 {css}
 </style>
