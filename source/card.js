@@ -132,17 +132,17 @@ const MAIN=WORK.filter(w=>w.folder==='projects');
 MAIN.forEach(w=>{const c=CP[w.id];w.lead=c.lead;w.does=c.does;w.whyT=c.why;w.pts=c.pts;});
 const UI2={
  en:{nav_more:'Other projects',nav_edu:'Education',beat_clear:'Clear',g_main:'Main projects',g_me:'About me',say_hi:'Say hi!',say_sub:'Tell me what you think of the site, or what you are working on.',ph_subject:'Hi Robert!',ph_message:'I just had a look at your portfolio and...',
-  why_h:'Why I built it',snd_on:'Turn card sounds on',snd_off:'Turn card sounds off',no_desc:'No description yet.',gh_repo:'GitHub repository',more_intro:'Other things I have built. New repositories I publish on GitHub show up here on their own.',view_repo:'View on GitHub',view_live:'Open the live site',
-  exp_intro:'I work as a Prompt Engineer at Talkie.ai. Before that I did a 160-hour internship at a voicebot company (KODA.AI) and trained with a hospital IT team.',
+  why_h:'Why I built it',snd_on:'Turn card sounds on',snd_off:'Turn card sounds off',no_desc:'No description yet.',gh_repo:'GitHub repository',more_intro:'University and side projects. Anything new I publish on GitHub shows up here on its own.',view_repo:'View on GitHub',view_live:'Open the live site',
+  exp_intro:'I work as a Prompt Engineer at Talkie.ai. Before that I spent 160 hours as an intern at KODA.AI, a voicebot company, and earlier did my technician placement in the IT department of St. Luke\'s Hospital.',
   edu_intro:"I'm in my last semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis and defending it in January 2027. Before that I went to a technical school in Bolesławiec and trained as an IT technician.",
   crs_h:'Courses',crs_ver:'Certificate',
-  skills_intro:"C# and .NET are what I use the most. The AI side started at my KODA.AI internship (prompt work, language model testing, n8n automations)."},
+  skills_intro:"I learned C# and .NET at university, and most of my projects are built with them. I started working with AI at KODA.AI, writing prompts, testing language models and building n8n automations, and today it is my job as a Prompt Engineer at Talkie.ai."},
  pl:{nav_more:'Inne projekty',nav_edu:'Edukacja',beat_clear:'Wyczyść',g_main:'Główne projekty',g_me:'O mnie',say_hi:'Napisz cześć!',say_sub:'Daj znać, co myślisz o stronie, albo napisz, nad czym pracujesz.',ph_subject:'Cześć Robert!',ph_message:'Właśnie obejrzałem Twoje portfolio i...',
-  why_h:'Dlaczego go zrobiłem',snd_on:'Włącz dźwięki kart',snd_off:'Wyłącz dźwięki kart',no_desc:'Brak opisu.',gh_repo:'Repozytorium na GitHubie',more_intro:'Inne rzeczy, które zbudowałem. Nowe repozytoria, które opublikuję na GitHubie, pojawią się tutaj same.',view_repo:'Zobacz na GitHubie',view_live:'Otwórz stronę',
-  exp_intro:'Pracuję jako Prompt Engineer w Talkie.ai. Wcześniej odbyłem 160-godzinny staż w firmie od voicebotów (KODA.AI) i praktyki w szpitalnym zespole IT.',
+  why_h:'Dlaczego go zrobiłem',snd_on:'Włącz dźwięki kart',snd_off:'Wyłącz dźwięki kart',no_desc:'Brak opisu.',gh_repo:'Repozytorium na GitHubie',more_intro:'Projekty ze studiów i poboczne. Wszystko, co nowego opublikuję na GitHubie, pojawi się tu samo.',view_repo:'Zobacz na GitHubie',view_live:'Otwórz stronę',
+  exp_intro:'Pracuję jako Prompt Engineer w Talkie.ai. Wcześniej odbyłem 160-godzinne praktyki w KODA.AI, firmie tworzącej voiceboty, a jeszcze w technikum praktyki zawodowe w dziale IT Szpitala św. Łukasza.',
   edu_intro:'Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej, kończę pracę inżynierską i bronię jej w styczniu 2027. Wcześniej chodziłem do technikum w Bolesławcu, gdzie uczyłem się na technika informatyka.',
   crs_h:'Kursy',crs_ver:'Certyfikat',
-  skills_intro:'C# i .NET używam najczęściej. Z AI zacząłem na stażu w KODA.AI (praca z promptami, testowanie modeli językowych, automatyzacje w n8n).'}};
+  skills_intro:'C# i .NET poznałem na studiach i w nich powstała większość moich projektów. Z AI zacząłem pracować w KODA.AI, gdzie pisałem prompty, testowałem modele językowe i budowałem automatyzacje w n8n, a dziś to moja praca jako Prompt Engineer w Talkie.ai.'}};
 ['en','pl'].forEach(l=>Object.assign(I18N[l],UI2[l]));
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
