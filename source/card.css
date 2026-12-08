@@ -585,7 +585,8 @@ body.phys .card.draw .hd .sp,body.phys .card.draw :is(.toc button,.links a,.does
 [data-bpm]{font-variant-numeric:tabular-nums;white-space:nowrap;}
 .tl .seg{isolation:isolate;}
 .seqbar{flex-wrap:wrap;row-gap:8px;} .seqbar .lab{flex:1 1 100%;order:3;}
-.sticker{cursor:grab;} .sticker.up{cursor:grabbing;}
+.sticker{cursor:pointer;} .sticker.up{cursor:grabbing;}
+.sticker:focus-visible{outline:2.5px solid var(--ink);outline-offset:5px;}
 /* experience: the current job spans the top row, the two internships share the row below */
 .xp.now3 .grid4{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;}
 .xp.now3 .ent:first-child{grid-column:1/-1;}

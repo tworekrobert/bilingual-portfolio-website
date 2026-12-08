@@ -131,13 +131,13 @@ function noteBack(id){return `<div class="bd scroll note">${BK[id][LANG].map(p=>
 const MAIN=WORK.filter(w=>w.folder==='projects');
 MAIN.forEach(w=>{const c=CP[w.id];w.lead=c.lead;w.does=c.does;w.whyT=c.why;w.pts=c.pts;});
 const UI2={
- en:{nav_more:'Other projects',nav_edu:'Education',beat_clear:'Clear',g_main:'Main projects',g_me:'About me',say_hi:'Say hi!',say_sub:'Tell me what you think of the site, or what you are working on.',ph_subject:'Hi Robert!',ph_message:'I just had a look at your portfolio and...',
+ en:{stk_go:'Go to the main projects',nav_more:'Other projects',nav_edu:'Education',beat_clear:'Clear',g_main:'Main projects',g_me:'About me',say_hi:'Say hi!',say_sub:'Tell me what you think of the site, or what you are working on.',ph_subject:'Hi Robert!',ph_message:'I just had a look at your portfolio and...',
   why_h:'Why I built it',snd_on:'Turn card sounds on',snd_off:'Turn card sounds off',no_desc:'No description yet.',gh_repo:'GitHub repository',more_intro:'University and side projects. Anything new I publish on GitHub shows up here on its own.',view_repo:'View on GitHub',view_live:'Open the live site',
   exp_intro:'I work as a Prompt Engineer on AI voice and chat agents for healthcare. Before that I interned at a voicebot company, and in technical school I did my placement in a hospital IT department.',
   edu_intro:"I'm in my last semester of Technical Computer Science at Wrocław University of Science and Technology, finishing my engineering thesis and defending it in January 2027. Before that I went to a technical school in Bolesławiec and trained as an IT technician.",
   crs_h:'Courses',crs_ver:'Certificate',
   skills_intro:"I learned C# and .NET at university, and most of my projects are built with them. AI came later, through work: writing and testing prompts, comparing language models and building automations in n8n."},
- pl:{nav_more:'Inne projekty',nav_edu:'Edukacja',beat_clear:'Wyczyść',g_main:'Główne projekty',g_me:'O mnie',say_hi:'Napisz cześć!',say_sub:'Daj znać, co myślisz o stronie, albo napisz, nad czym pracujesz.',ph_subject:'Cześć Robert!',ph_message:'Właśnie obejrzałem Twoje portfolio i...',
+ pl:{stk_go:'Przejdź do głównych projektów',nav_more:'Inne projekty',nav_edu:'Edukacja',beat_clear:'Wyczyść',g_main:'Główne projekty',g_me:'O mnie',say_hi:'Napisz cześć!',say_sub:'Daj znać, co myślisz o stronie, albo napisz, nad czym pracujesz.',ph_subject:'Cześć Robert!',ph_message:'Właśnie obejrzałem Twoje portfolio i...',
   why_h:'Dlaczego go zrobiłem',snd_on:'Włącz dźwięki kart',snd_off:'Wyłącz dźwięki kart',no_desc:'Brak opisu.',gh_repo:'Repozytorium na GitHubie',more_intro:'Projekty ze studiów i poboczne. Wszystko, co nowego opublikuję na GitHubie, pojawi się tu samo.',view_repo:'Zobacz na GitHubie',view_live:'Otwórz stronę',
   exp_intro:'Pracuję jako Prompt Engineer przy głosowych i czatowych agentach AI dla ochrony zdrowia. Wcześniej odbyłem praktyki w firmie tworzącej voiceboty, a w technikum praktyki zawodowe w szpitalnym dziale IT.',
   edu_intro:'Jestem na ostatnim semestrze Informatyki Technicznej na Politechnice Wrocławskiej, kończę pracę inżynierską i bronię jej w styczniu 2027. Wcześniej chodziłem do technikum w Bolesławcu, gdzie uczyłem się na technika informatyka.',
@@ -183,7 +183,7 @@ function coverFront(){
  const chips=[L.w_c1,L.w_c4].map(c=>`<span class="chip">${c}</span>`).join('');
  const grp={};const fp=CARDS.findIndex(c=>c.hash&&c.hash.startsWith('project/'));grp[fp]=T('g_main');grp[CARDS.findIndex(c=>c.id==='music')]=T('g_me');
  const toc=CARDS.map((c,i)=>i?(grp[i]?`<div class="grp">${grp[i]}</div>`:'')+`<button data-go="${i}"><span class="t">${esc(c.title)}</span></button>`:'').join('');
- return `<div class="bd cover"><div class="left"><div><h1 class="name"><span>${T('hi1')}</span><span>${T('hi2')}</span></h1><p class="role">${T('intro')}</p></div><div class="sticker"${stuckAt()}><span>${T('stamp')}<small>${T('stamp_sub')}</small></span></div></div><nav class="toc" aria-label="${T('toc')}">${toc}</nav></div>`;
+ return `<div class="bd cover"><div class="left"><div><h1 class="name"><span>${T('hi1')}</span><span>${T('hi2')}</span></h1><p class="role">${T('intro')}</p></div><div class="sticker" role="button" tabindex="0" aria-label="${T('stk_go')}"${stuckAt()}><span>${T('stamp')}<small>${T('stamp_sub')}</small></span></div></div><nav class="toc" aria-label="${T('toc')}">${toc}</nav></div>`;
 }
 function coverBack(){return noteBack('cover');}
 const pat={kick:[0,3,8,10,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
@@ -491,9 +491,12 @@ function stamp(){
  ta.parentNode.style.position='relative';ta.parentNode.appendChild(d);
  const b=B[cur];if(b)setTimeout(()=>{b.vy+=120;b.vr+=4;wake();},150);
 }
+/* ---------- the sticker works like a tab on a folder: it opens the deck at the first main project ---------- */
+function toProjects(){const i=CARDS.findIndex(c=>c.hash&&c.hash.startsWith('project/'));if(i>0)go(i);}
+deck.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sticker')){e.preventDefault();e.stopPropagation();toProjects();}});
 /* ---------- events ---------- */
 deck.addEventListener('click',e=>{
- if(e.target.closest('.sticker'))return;
+ if(e.target.closest('.sticker')){if(!stkMoved)toProjects();return;}
  const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}
  if(e.target.closest('[data-flip]')){toggleFlip();return;}
  const z=e.target.closest('[data-zoom]');if(z){const [p,n]=z.dataset.zoom.split(':');zoomOpen(p,+n);return;}
