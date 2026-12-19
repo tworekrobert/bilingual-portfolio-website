@@ -187,7 +187,7 @@ const WORK=[
  {id:'localsql',folder:'projects',icon:'',c:'g-mint',kind:'k_personal',name:{en:'Local Text-to-SQL',pl:'Local Text-to-SQL'},
   stack:'C#, .NET 10, Ollama, SQLite, MCP, xUnit, GitHub Actions',repo:'https://github.com/tworekrobert/local-text-to-sql',pts:{en:[],pl:[]}},
  {id:'orderflow',folder:'projects',icon:'',c:'g-violet',kind:'k_personal',name:{en:'Order Flow Management System',pl:'Order Flow Management System'},
-  stack:'ASP.NET Core 8, C#, PostgreSQL, EF Core, MediatR, Docker',repo:'https://github.com/tworekrobert/order-flow-management-system',
+  stack:'ASP.NET Core 10, C#, PostgreSQL, EF Core, MediatR, Docker',repo:'https://github.com/tworekrobert/order-flow-management-system',
   sum:'p1_desc',why:'p1_why',meta:'f_p1_meta',pts:{
    en:['Order and inventory system covering simulated payments, warehouse fulfilment, role-based access and a bilingual web interface.','Layered backend with controlled order transitions, transactional stock reservations, optimistic concurrency and an Outbox worker for background event processing.','45 automated tests covering domain rules, PostgreSQL/API integration and frontend behaviour; includes concurrent stock-reservation checks, Docker Compose and GitHub Actions.'],
    pl:['System obsługi zamówień i stanów magazynowych z symulacją płatności, realizacją zamówień, uprawnieniami opartymi na rolach i dwujęzycznym interfejsem webowym.','Warstwowy backend z kontrolą zmian statusu zamówień, transakcyjną rezerwacją towaru, optymistyczną kontrolą współbieżności i usługą Outbox przetwarzającą zdarzenia w tle.','45 testów automatycznych: reguły domenowe, integracja PostgreSQL/API i frontend, w tym współbieżne rezerwacje towaru. Uruchamianie przez Docker Compose i GitHub Actions.']}},
