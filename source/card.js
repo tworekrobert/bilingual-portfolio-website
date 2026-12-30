@@ -188,7 +188,7 @@ function coverFront(){
 function coverBack(){return noteBack('cover');}
 const pat={kick:[0,3,8,10,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
 function seqRows(){
- return ['kick','snare','hat'].map(k=>`<div class="seqrow" data-row="${k}"><span class="lab">${T(k)}</span>${Array.from({length:16},(_,s)=>`<button data-s="${s}" class="${pat[k].includes(s)?'on':''}" aria-label="${T(k)} ${s+1}" aria-pressed="${pat[k].includes(s)}"></button>`).join('')}</div>`).join('');
+ return ['kick','snare','hat'].map(k=>`<div class="seqrow" data-row="${k}"><span class="lab">${T(k)}</span>${Array.from({length:16},(_,s)=>`<button data-s="${s}" class="${s&4?'alt':''}${pat[k].includes(s)?' on':''}" aria-label="${T(k)} ${s+1}" aria-pressed="${pat[k].includes(s)}"></button>`).join('')}</div>`).join('');
 }
 function beatLabel(){return IC(beating?'pause':'play')+`<span class="sw"><span${beating?' class="off"':''}>${T('beat_play')}</span><span${beating?'':' class="off"'}>${T('beat_stop')}</span></span>`;}
 function musicFront(){
@@ -618,22 +618,22 @@ function paper(kind,force){
  }catch(_){}
 }
 $('#snd-btn').onclick=()=>{snd=!snd;store.set('rt-snd',snd?'on':'off');sndUI();if(snd)paper('on');};
-/* sequencer painting: hold the left button and drag to add steps, hold the right button and drag to erase (touch: the first square decides) */
+/* sequencer painting: hold the left button and drag to add steps, hold the right button and drag to erase (touch: the first square decides). A drag is quiet, only the first square is heard */
 let paint=null,lastPv=0;
 function preview(k){const n=performance.now();if(n-lastPv<70)return;lastPv=n;try{hit(k);}catch(_){}}
-function setStep(b,on){const k=b.parentNode.dataset.row,n=+b.dataset.s,a=pat[k],ix=a.indexOf(n);
+function setStep(b,on,quiet){const k=b.parentNode.dataset.row,n=+b.dataset.s,a=pat[k],ix=a.indexOf(n);
  if(on&&ix<0)a.push(n);else if(!on&&ix>=0)a.splice(ix,1);else return false;
  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
- if(on&&!beating)preview(k);return true;}
+ if(on&&!beating&&!quiet)preview(k);return true;}
 function stepAt(x,y){const e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('.seqrow button'):null;}
 deck.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.seqrow button');if(!b||(e.pointerType==='mouse'&&e.button!==0&&e.button!==2))return;
  e.preventDefault();const k=b.parentNode.dataset.row,n=+b.dataset.s;
- const mode=e.button===2?'del':(pat[k].includes(n)?'del':'add');
+ const mode=e.pointerType==='mouse'?(e.button===2?'del':'add'):(pat[k].includes(n)?'del':'add');
  paint={mode,id:e.pointerId,x:e.clientX,y:e.clientY};setStep(b,mode==='add');document.body.classList.add('painting');});
 deck.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.seqs'))e.preventDefault();});
 addEventListener('pointermove',e=>{if(!paint||e.pointerId!==paint.id)return;
  const dx=e.clientX-paint.x,dy=e.clientY-paint.y,L=Math.hypot(dx,dy),N=Math.max(1,Math.ceil(L/5));
- for(let i=1;i<=N;i++){const b=stepAt(paint.x+dx*i/N,paint.y+dy*i/N);if(b)setStep(b,paint.mode==='add');}
+ for(let i=1;i<=N;i++){const b=stepAt(paint.x+dx*i/N,paint.y+dy*i/N);if(b)setStep(b,paint.mode==='add',true);}
  paint.x=e.clientX;paint.y=e.clientY;});
 const endPaint=e=>{if(paint&&(!e||e.pointerId===paint.id)){paint=null;document.body.classList.remove('painting');}};
 addEventListener('pointerup',endPaint);addEventListener('pointercancel',endPaint);addEventListener('blur',()=>endPaint());

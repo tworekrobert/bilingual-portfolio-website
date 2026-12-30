@@ -52,7 +52,7 @@ This is the portfolio of Robert Tworek, a Technical Computer Science student at 
 - **A sticker you can move.** The sticker on the first card can be peeled off and stuck somewhere else on its card; its place is remembered.
 - **Light switch.** Flips between light and dark. Each flip moves to the next variant: orange and beige, pink and beige, yellow and brown for light; espresso, wine and umber for dark. The choice is remembered.
 - **Live GitHub list.** On load, every five minutes and when the tab regains focus, the page reads public repositories of `tworekrobert` from the GitHub API and adds new non-fork repositories to the "Other projects" card. The last result is cached in `localStorage`, so the card still works when the API limit is reached.
-- **Sequencer.** Scheduled on the Web Audio clock, so the beat stays steady. The playhead follows what you hear, clicking a square plays that drum, and the beat stops when you flip or leave the card.
+- **Sequencer.** Scheduled on the Web Audio clock, so the beat stays steady. The playhead follows what you hear, the left button adds steps and the right one erases, clicking a square plays that drum, and the beat stops when you flip or leave the card.
 - **Paper sounds.** Card slides, flips and the light switch click are synthesised in the browser, with a toggle in the top bar. Nothing is downloaded.
 - **No nonsense switch.** A plain-text version of the whole site, built from the same data as the cards, in the current language.
 - **Screenshots** are shown in the colours of the current theme and in true colour on hover.
