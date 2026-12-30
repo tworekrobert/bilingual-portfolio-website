@@ -1,4 +1,4 @@
-import re, json, sys, os
+import re, json, sys, os, base64, glob
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,HERE)
 import icons
@@ -10,7 +10,8 @@ F=json.load(open('fonts.json'))
 css=open('card.css').read()
 for k,v in F.items(): css=css.replace('{{F_%s}}'%k.upper(),v)
 css=icons.css()+css
-js=open('card.js').read().replace('{{DATA}}',data)
+sounds={os.path.basename(f)[:-5]:base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob('sounds/*.flac'))}
+js=open('card.js').read().replace('{{DATA}}',data).replace('{{SOUNDS}}',json.dumps(sounds))
 html=f'''<!doctype html>
 <html lang="en">
 <head>

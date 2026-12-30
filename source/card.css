@@ -815,4 +815,6 @@ body .seqrow button.on.hot{background:var(--spot);}
  .skl{gap:12px;} .skl .grid4{gap:10px 34px;} .skl .sk{padding-top:7px;} .sk .lab{margin-bottom:4px;}
  body .sk .chip{font-size:19px;line-height:1.38;}
 }
+/* four rows take the height three used to on short cards */
+@container card (max-height:560px){.seqs{gap:6px;} .seqrow button{height:25px;}}
 @container card (min-width:521px) and (max-height:560px){.seqrow{grid-template-columns:62px repeat(16,minmax(0,20px));}}

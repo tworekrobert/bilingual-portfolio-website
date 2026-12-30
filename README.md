@@ -46,14 +46,14 @@ This is the portfolio of Robert Tworek, a Technical Computer Science student at 
 
 - **Flip cards.** Every card with more to say has a back, written as a short note.
 - **Cards with weight.** Grab the top card and throw it on the pile, or pull the last one back out. Movement is driven by springs stepped at a fixed rate, so it behaves the same on any display; with reduced motion switched on the cards use plain transitions instead.
-- **A beat you can feel.** While the sequencer plays, each kick lifts the card off its shadow and jolts the stack, the snare flicks the pile and the hat ticks the tab. The tempo can be changed.
+- **A beat you can feel.** While the sequencer plays, each kick lifts the card off its shadow and jolts the stack, the clap flicks the pile, the hat ticks the tab and the open hat lets it swing. The tempo can be changed.
 - **Education on a line.** The two schools sit on one pen line from 2018 to 2027; pointing at a school marks its stretch of the line, and the other way round.
 - **Ink.** The pen lines of a card are drawn the first time the card is on top, and the note on its back is written line by line the first time it is turned over, with the highlighter following the pen. Screenshots are stuck on with tape after the text. Sending from the contact card stamps the date on the note.
 - **A sticker you can move.** The sticker on the first card can be peeled off and stuck somewhere else on its card; its place is remembered.
 - **Light switch.** Flips between light and dark. Each flip moves to the next variant: orange and beige, pink and beige, yellow and brown for light; espresso, wine and umber for dark. The choice is remembered.
 - **Live GitHub list.** On load, every five minutes and when the tab regains focus, the page reads public repositories of `tworekrobert` from the GitHub API and adds new non-fork repositories to the "Other projects" card. The last result is cached in `localStorage`, so the card still works when the API limit is reached.
 - **Sequencer.** Scheduled on the Web Audio clock, so the beat stays steady. The playhead follows what you hear, the left button adds steps and the right one erases, clicking a square plays that drum, and the beat stops when you flip or leave the card.
-- **Paper sounds.** Card slides, flips and the light switch click are synthesised in the browser, with a toggle in the top bar. Nothing is downloaded.
+- **Sounds.** The sequencer plays one-shots from `source/sounds`. Cards are recorded paper with a few takes of each move, buttons are percs from the same kit over that paper, and both go through the same filters. The language switch goes up for Polish and down for English. There is a toggle in the top bar.
 - **No nonsense switch.** A plain-text version of the whole site, built from the same data as the cards, in the current language.
 - **Screenshots** are shown in the colours of the current theme and in true colour on hover.
 - **Visits** are counted with Vercel Web Analytics, which uses no cookies.
@@ -70,9 +70,10 @@ bilingual-portfolio-website/
 |-- source/            # editable source that builds public/site.html
 |   |-- card.js        # all logic and copy (EN and PL)
 |   |-- card.css       # layout, themes, pen dividers
-|   |-- build.py       # inlines fonts, icons and screenshots into one file
+|   |-- build.py       # inlines fonts, icons, sounds and screenshots into one file
 |   |-- data_raw.js    # project text and screenshots (base64)
 |   |-- fonts.json     # subsetted fonts (base64)
+|   |-- sounds/        # drums, percs and paper (FLAC)
 |   `-- font-tools/    # script that adds the Polish letters to the two handwriting fonts
 |-- docs/screenshots/
 |-- next.config.ts     # rewrites /, /pl and /en to /site.html
@@ -108,7 +109,7 @@ The project deploys to Vercel as a normal Next.js app. Set `NEXT_PUBLIC_SITE_URL
 | --- | --- |
 | Site | Plain HTML, CSS and JavaScript in one file, no framework at runtime. |
 | Hosting shell | Next.js 16 (rewrites, robots, sitemap) on Vercel. |
-| Audio | Web Audio API, all sounds generated in the browser. |
+| Audio | Web Audio API, one-shot samples built into the page. |
 | Data | GitHub REST API (unauthenticated) with a local cache. |
 | Build | A short Python script that inlines everything. |
 
@@ -120,6 +121,10 @@ The project deploys to Vercel as a normal Next.js app. Set `NEXT_PUBLIC_SITE_URL
 | Dividers | Pen strokes drawn as SVG masks, a few variants, slightly wavy. |
 | Colour | Flat colours only, a hard offset shadow under every card, no gradients or glow. |
 | Details | Taped screenshots, slightly tilted tabs and buttons. |
+
+## Sounds
+
+The paper comes from two CC0 recordings on Freesound: [office desk movements](https://freesound.org/s/631823/) by ahriik and [paper sounds](https://freesound.org/s/445214/) by acheaa_.
 
 ## Font licences
 

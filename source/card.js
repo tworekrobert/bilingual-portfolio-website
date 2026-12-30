@@ -6,10 +6,10 @@ const LIVE={portfolio:'https://portfoliotworekrobert.vercel.app'};
 WORK.forEach(w=>{w.shots=SHOTS[w.id]||null;w.hard=HARD[w.id]||null;w.live=LIVE[w.id]||null;});
 const UI={
  en:{nav_cover:'Hi!',nav_music:'Backstory',nav_exp:'Experience',nav_skills:'Skills',nav_contact:'Contact',turn:'Turn over',turnback:'Turn back',prev:'Previous card',next:'Next card',toc:'Contents',
-  beat_play:'Play beat',beat_stop:'Stop',kick:'Kick',snare:'Snare',hat:'Hat',beat_p:'<span class="ph">Click or drag to add steps. Right-click or drag with the right button to erase.</span><span class="pt">Drag to add steps. Start on a filled square to erase.</span> It is a step sequencer, the same idea as in FL Studio where all of this started.',
+  beat_play:'Play beat',beat_stop:'Stop',kick:'Kick',clap:'Clap',hat:'Hat',open:'Open',beat_p:'<span class="ph">Click or drag to add steps. Right-click or drag with the right button to erase.</span><span class="pt">Drag to add steps. Start on a filled square to erase.</span> It is a step sequencer, the same idea as in FL Studio where all of this started.',
   stamp:'Portfolio',deal_hint:'Click or tap to deal',stamp_sub:'Final semester · AI / .NET',hi1:'Hi! :)',hi2:"I'm Robert.",intro:"I'm an AI and .NET developer from Wrocław, Poland.",say_hi:'Say hi',copied:'Email copied',sent:'Opening your mail app',no_music:'Music files not found',exp_h:'Experience and education',now_h:'Right now',text_view:'No nonsense switch',lang_btn:'Language switch',lights_off:'Light switch',lights_on:'Light switch',day:'Day',night:'Night',facts_back:'Back to the deck',music_play:'Play music',music_pause:'Pause music',role_k:'AI + .NET Developer',how_h:'How I work',story:'The story',stack:'Stack',hi_p:'A portfolio of what I build.',lang_to:'Switch to Polish',theme_to:'Switch day / night'},
  pl:{nav_cover:'Cześć!',nav_music:'Historia',nav_exp:'Doświadczenie',nav_skills:'Umiejętności',nav_contact:'Kontakt',turn:'Odwróć',turnback:'Odwróć z powrotem',prev:'Poprzednia karta',next:'Następna karta',toc:'Spis',
-  beat_play:'Odtwórz bit',beat_stop:'Stop',kick:'Stopa',snare:'Werbel',hat:'Hi-hat',beat_p:'<span class="ph">Kliknij lub przeciągnij, aby dodać kroki. Prawy przycisk (też z przeciąganiem) usuwa.</span><span class="pt">Przeciągaj, aby dodać kroki. Zacznij od zapełnionego kwadratu, aby usuwać.</span> To sekwencer krokowy, ten sam pomysł co w FL Studio, od którego wszystko się zaczęło.',
+  beat_play:'Odtwórz bit',beat_stop:'Stop',kick:'Stopa',clap:'Clap',hat:'Hi-hat',open:'Open',beat_p:'<span class="ph">Kliknij lub przeciągnij, aby dodać kroki. Prawy przycisk (też z przeciąganiem) usuwa.</span><span class="pt">Przeciągaj, aby dodać kroki. Zacznij od zapełnionego kwadratu, aby usuwać.</span> To sekwencer krokowy, ten sam pomysł co w FL Studio, od którego wszystko się zaczęło.',
   stamp:'Portfolio',deal_hint:'Kliknij, aby rozdać',stamp_sub:'Ostatni semestr · AI / .NET',hi1:'Cześć! :)',hi2:'Jestem Robert.',intro:'Jestem developerem AI i .NET z Wrocławia.',say_hi:'Napisz do mnie',copied:'Skopiowano adres',sent:'Otwieram program pocztowy',no_music:'Nie znaleziono plików z muzyką',exp_h:'Doświadczenie i edukacja',now_h:'Teraz',text_view:'Przełącznik bez ściemy',lang_btn:'Zmiana języka',lights_off:'Włącznik światła',lights_on:'Włącznik światła',day:'Dzień',night:'Noc',facts_back:'Wróć do kart',music_play:'Włącz muzykę',music_pause:'Zatrzymaj muzykę',role_k:'AI + .NET Developer',how_h:'Jak pracuję',story:'Historia',stack:'Stack',hi_p:'Portfolio rzeczy, które buduję.',lang_to:'Przełącz na angielski',theme_to:'Przełącz dzień / noc'}};
 ['en','pl'].forEach(l=>Object.assign(I18N[l],UI[l]));
 const CP={
@@ -186,9 +186,9 @@ function coverFront(){
  return `<div class="bd cover"><div class="left"><div><h1 class="name"><span>${T('hi1')}</span><span>${T('hi2')}</span></h1><p class="role">${T('intro')}</p></div><div class="sticker" role="button" tabindex="0" aria-label="${T('stk_go')}"${stuckAt()}><span>${T('stamp')}<small>${T('stamp_sub')}</small></span></div></div><nav class="toc" aria-label="${T('toc')}">${toc}</nav></div>`;
 }
 function coverBack(){return noteBack('cover');}
-const pat={kick:[0,3,8,10,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14]};
+const pat={kick:[0,3,10],clap:[8],hat:[0,2,4,6,8,10,12,13],open:[14]};
 function seqRows(){
- return ['kick','snare','hat'].map(k=>`<div class="seqrow" data-row="${k}"><span class="lab">${T(k)}</span>${Array.from({length:16},(_,s)=>`<button data-s="${s}" class="${s&4?'alt':''}${pat[k].includes(s)?' on':''}" aria-label="${T(k)} ${s+1}" aria-pressed="${pat[k].includes(s)}"></button>`).join('')}</div>`).join('');
+ return Object.keys(pat).map(k=>`<div class="seqrow" data-row="${k}"><span class="lab">${T(k)}</span>${Array.from({length:16},(_,s)=>`<button data-s="${s}" class="${s&4?'alt':''}${pat[k].includes(s)?' on':''}" aria-label="${T(k)} ${s+1}" aria-pressed="${pat[k].includes(s)}"></button>`).join('')}</div>`).join('');
 }
 function beatLabel(){return IC(beating?'pause':'play')+`<span class="sw"><span${beating?' class="off"':''}>${T('beat_play')}</span><span${beating?'':' class="off"'}>${T('beat_stop')}</span></span>`;}
 function musicFront(){
@@ -308,8 +308,8 @@ function layout(){
  if(PHYS){wake();if(!intro)ink(cur);}
 }
 function setHash(){const c=CARDS[cur];try{history.replaceState(null,'',c.id==='cover'?location.pathname+location.search:'#'+(c.hash||'card/'+c.id));}catch(_){}}
-function go(i,noHash,force){i=Math.max(0,Math.min(CARDS.length-1,i));if(i===cur)return;stopBeat();const mv=i>cur?cur:i;if(PHYS)settle(cur);cur=i;landR=(Math.random()-.5)*.3;layout();if(B[mv])B[mv].land=force||1;paper('slide',force);if(!noHash)setHash();}
-function toggleFlip(){const id=CARDS[cur].id;if(!CARDS[cur].back)return;stopBeat();flip.has(id)?flip.delete(id):flip.add(id);if(PHYS){flip.has(id)?write(cur):settle(cur);}layout();if(B[cur])B[cur].turn=1;paper('flip');}
+function go(i,noHash,force){i=Math.max(0,Math.min(CARDS.length-1,i));if(i===cur)return;stopBeat();const mv=i>cur?cur:i;if(PHYS)settle(cur);cur=i;landR=(Math.random()-.5)*.3;layout();if(B[mv])B[mv].land=force||1;sound('slide',force);if(!noHash)setHash();}
+function toggleFlip(){const id=CARDS[cur].id;if(!CARDS[cur].back)return;stopBeat();flip.has(id)?flip.delete(id):flip.add(id);if(PHYS){flip.has(id)?write(cur):settle(cur);}layout();if(B[cur])B[cur].turn=1;sound('flip');}
 function applyHash(){
  const m=location.hash.match(/^#(project|notes|card)\/([\w-]+)/);if(!m)return false;
  let id=m[2],f=false;if(m[1]==='project'&&['portfolio','tsp','vocab','restaurant','vaccination'].includes(id))id='more';
@@ -343,9 +343,9 @@ function pull(b,p,v,t,k,z){const f=k*(t-b[p])-2*z*Math.sqrt(k)*b[v];b[v]+=f*STEP
 function stepCard(b,now){
  if(b.still||b.at>now)return;
  const h=b.h;let m=false;
- if(!b.held){m=pull(b,'x','vx',b.tx+h.x,STIFF,b.z)|m;m=pull(b,'y','vy',b.ty,STIFF,b.z)|m;if(b.land&&Math.abs(b.tx-b.x)<8){paper('land1',b.land*Math.min(1.5,.7+Math.abs(b.vx)/1800));b.land=0;}}else m=true;
+ if(!b.held){m=pull(b,'x','vx',b.tx+h.x,STIFF,b.z)|m;m=pull(b,'y','vy',b.ty,STIFF,b.z)|m;if(b.land&&Math.abs(b.tx-b.x)<8){sound('land1',b.land*Math.min(1.5,.7+Math.abs(b.vx)/1800));b.land=0;}}else m=true;
  m=pull(b,'r','vr',b.tr+h.r,STIFF,b.zr)|m;m=pull(b,'s','vs',b.ts+h.s,STIFF,CALM)|m;m=pull(b,'l','vl',h.l,260,.7)|m;
- m=pull(b,'ox','vox',h.ox,150,.8)|m;m=pull(b,'j','vj',0,300,.55)|m;m=pull(b,'oy','voy',h.oy,150,.8)|m;m=pull(b,'a','va',b.ta,125,.74)|m;if(b.turn&&Math.abs(b.ta-b.a)<5){paper('land2');b.turn=0;}
+ m=pull(b,'ox','vox',h.ox,150,.8)|m;m=pull(b,'j','vj',0,300,.55)|m;m=pull(b,'oy','voy',h.oy,150,.8)|m;m=pull(b,'a','va',b.ta,125,.74)|m;if(b.turn&&Math.abs(b.ta-b.a)<5){sound('land2');b.turn=0;}
  if(!m){b.x=b.tx+h.x;b.y=b.ty;b.r=b.tr+h.r;b.s=b.ts+h.s;b.l=h.l;b.a=b.ta;b.z=b.zr=CALM;b.still=true;b.drawn=false;}
 }
 function drawCard(b){
@@ -403,7 +403,7 @@ function letGo(){
  if(g.i===cur&&g.dx<0){if(cur<els.length-1&&(g.dx<-g.w*.18||(v<-650&&g.dx<-24))){to=cur+1;mv=cb;}}
  else if(pb&&(g.p>.38||(v>650&&g.dx>24))){to=cur-1;mv=pb;}
  if(mv){mv.vx=v*(mv===pb&&g.i===cur?1.5:1);if(Math.abs(v)>900){mv.z=.6;mv.zr=.42;mv.vr+=v*.006*g.side;}go(to,false,Math.max(.6,Math.min(1.5,.6+Math.abs(v)/2600)));}
- else{if(pb&&pb.el.style.zIndex==='150'){pb.zp=true;pb.zd=Math.abs(pb.x-pb.tx);}paper('drop');wake();}
+ else{if(pb&&pb.el.style.zIndex==='150'){pb.zp=true;pb.zd=Math.abs(pb.x-pb.tx);}sound('drop');wake();}
 }
 if(PHYS){
  deck.addEventListener('pointerdown',e=>{
@@ -475,13 +475,13 @@ deck.addEventListener('pointerdown',e=>{
 addEventListener('pointermove',e=>{
  const g=peel;if(!g||e.pointerId!==g.id)return;
  let dx=e.clientX-g.x0,dy=e.clientY-g.y0;
- if(!g.on){if(Math.hypot(dx,dy)<5)return;g.on=true;g.st.classList.remove('stuck');g.st.classList.add('up');document.body.classList.add('grabbing');}
+ if(!g.on){if(Math.hypot(dx,dy)<5)return;g.on=true;g.st.classList.remove('stuck');g.st.classList.add('up');document.body.classList.add('grabbing');sound('peel');}
  dx=Math.max(g.lo[0],Math.min(g.hi[0],dx));dy=Math.max(g.lo[1],Math.min(g.hi[1],dy));
  g.px=(g.bx+dx)/g.fw*100;g.py=(g.by+dy)/g.fh*100;g.st.style.setProperty('--px',g.px.toFixed(2)+'cqw');g.st.style.setProperty('--py',g.py.toFixed(2)+'cqh');
 });
 function unpeel(e){
  const g=peel;if(!g||e.pointerId!==g.id)return;peel=null;if(!g.on)return;
- stkMoved=true;setTimeout(()=>{stkMoved=false;},80);document.body.classList.remove('grabbing');g.st.classList.remove('up');void g.st.offsetWidth;g.st.classList.add('stuck');
+ stkMoved=true;setTimeout(()=>{stkMoved=false;},80);document.body.classList.remove('grabbing');g.st.classList.remove('up');void g.st.offsetWidth;g.st.classList.add('stuck');sound('stick');
  if(g.px!=null)store.set('rt-stk',g.px.toFixed(2)+','+g.py.toFixed(2));
 }
 addEventListener('pointerup',unpeel);addEventListener('pointercancel',unpeel);
@@ -489,7 +489,7 @@ function stamp(){
  const ta=$('#c-msg');if(!ta||!PHYS)return;const old=$('.stamped',ta.parentNode);if(old)old.remove();
  const d=document.createElement('div');d.className='stamped';d.setAttribute('aria-hidden','true');d.textContent=new Date().toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short',year:'numeric'});
  ta.parentNode.style.position='relative';ta.parentNode.appendChild(d);
- const b=B[cur];if(b)setTimeout(()=>{b.vy+=120;b.vr+=4;wake();},150);
+ const b=B[cur];if(b)setTimeout(()=>{sound('stamp');b.vy+=120;b.vr+=4;wake();},150);
 }
 /* ---------- the sticker works like a tab on a folder: it opens the deck at the first main project ---------- */
 function toProjects(){const i=CARDS.findIndex(c=>c.hash&&c.hash.startsWith('project/'));if(i>0)go(i);}
@@ -528,8 +528,8 @@ function copy(){const m='rtworek24@gmail.com';(navigator.clipboard?navigator.cli
 /* ---------- lightbox ---------- */
 const lb=$('#lb');let zp=null,zi=0;
 function zoomShow(){const w=WORK.find(x=>x.id===zp),s=w.shots[zi];$('img',lb).src=s.d;$('img',lb).alt=s[LANG];$('.cp',lb).textContent=s[LANG]+',  '+(zi+1)+' / '+w.shots.length;}
-function zoomOpen(p,i){paper('zoom');zp=p;zi=i;zoomShow();lb.classList.add('show');$('.x',lb).focus();}
-function zoomClose(){paper('zoom');lb.classList.remove('show');}
+function zoomOpen(p,i){sound('zoom');zp=p;zi=i;zoomShow();lb.classList.add('show');$('.x',lb).focus();}
+function zoomClose(){sound('zoom');lb.classList.remove('show');}
 function zoomStep(d){const n=WORK.find(x=>x.id===zp).shots.length;zi=(zi+d+n)%n;zoomShow();}
 lb.addEventListener('click',e=>{if(e.target.closest('.x')||e.target===lb)zoomClose();else if(e.target.closest('.p'))zoomStep(-1);else if(e.target.closest('.n')||e.target.tagName==='IMG')zoomStep(1);});
 /* ---------- plain text view ---------- */
@@ -546,8 +546,8 @@ function buildFacts(){
  <h2>${T('g_main')}</h2>${proj}<h2>${T('nav_more')}</h2>${more}
  <h2>${T('nav_contact')}</h2><p><a href="mailto:rtworek24@gmail.com">rtworek24@gmail.com</a> / <a href="https://github.com/tworekrobert" target="_blank" rel="noopener">github.com/tworekrobert</a> / <a href="https://linkedin.com/in/tworekrobert" target="_blank" rel="noopener">linkedin.com/in/tworekrobert</a></p>`);
 }
-function openFacts(){buildFacts();paper('open');facts.classList.add('show');facts.scrollTop=0;$('.back',facts).focus();}
-function closeFacts(){paper('close');facts.classList.remove('show');}
+function openFacts(){buildFacts();sound('open');facts.classList.add('show');facts.scrollTop=0;$('.back',facts).focus();}
+function closeFacts(){sound('close');facts.classList.remove('show');}
 $('#facts-btn').onclick=openFacts;$('#facts-close').onclick=closeFacts;$('#facts-close').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();closeFacts();}};
 $('.skip').onclick=e=>{e.preventDefault();openFacts();};
 /* ---------- theme, language ---------- */
@@ -579,45 +579,68 @@ function applyStatic(){
  $('#prev').setAttribute('aria-label',T('prev'));$('#next').setAttribute('aria-label',T('next'));
  applyTheme($('#theme-btn').dataset.t||'orange');sndUI();$$('#top .key').forEach(e=>{e.dataset.h='';});hand(document.getElementById('top'));
 }
-$('#lang-btn').onclick=()=>{paper('lang');LANG=LANG==='pl'?'en':'pl';store.set('rt-lang',LANG);applyStatic();render();if(PHYS){const tap=k=>{B.forEach((b,i)=>{if(b){b.vy+=k*(1+Math.min(4,Math.abs(i-cur))*.12);b.vr+=(rest(i).r)*k*.02;}});wake();};tap(230);setTimeout(()=>tap(150),125);}};
-$('#theme-btn').onclick=()=>{const t=$('#theme-btn').dataset.t||'orange';const nx=nextTheme(t);paper(DARK.includes(nx)?'lightoff':'lighton');applyTheme(nx);relight(DARK.includes(nx));};
+$('#lang-btn').onclick=()=>{sound(LANG==='pl'?'toen':'topl');LANG=LANG==='pl'?'en':'pl';store.set('rt-lang',LANG);applyStatic();render();if(PHYS){const tap=k=>{B.forEach((b,i)=>{if(b){b.vy+=k*(1+Math.min(4,Math.abs(i-cur))*.12);b.vr+=(rest(i).r)*k*.02;}});wake();};tap(230);setTimeout(()=>tap(150),125);}};
+$('#theme-btn').onclick=()=>{const t=$('#theme-btn').dataset.t||'orange';const nx=nextTheme(t);sound(DARK.includes(nx)?'lightoff':'lighton');applyTheme(nx);relight(DARK.includes(nx));};
 let ac=null,beating=false,step=0,tm=null,master=null;
 function A(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);}if(ac.state==='suspended')ac.resume();return ac;}
-function noise(t,dur,hp,g){const a=ac,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const v=a.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(v);v.connect(master);s.start(t);}
-/* ---------- paper sounds ---------- */
-let snd=store.get('rt-snd')!=='off',nbuf=null;
+/* ---------- the kit ----------
+   One-shots from source/sounds, put in by build.py and decoded before the first click. */
+const KIT={{SOUNDS}},BUF={};
+try{const o=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000);
+ Object.keys(KIT).forEach(k=>{o.decodeAudioData(Uint8Array.from(atob(KIT[k]),c=>c.charCodeAt(0)).buffer,b=>{BUF[k]=b;},()=>{});});}catch(_){}
+/* from and len cut a piece out of the sample, in seconds before the pitch change */
+function play(k,t,o={}){A();return cut(k,t,o);}
+function cut(k,t,{gain=1,rate=1,from=0,len,lp,hp,to=master}={}){const b=BUF[k];if(!b)return null;const a=ac,s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=rate;
+ let n=s;[['lowpass',lp],['highpass',hp]].forEach(([type,f])=>{if(!f)return;const q=a.createBiquadFilter();q.type=type;q.frequency.value=f;n.connect(q);n=q;});
+ const L=Math.min(len||b.duration,b.duration-from),end=t+L/rate;
+ g.gain.setValueAtTime(gain,t);if(len){g.gain.setValueAtTime(gain,Math.max(t,end-.012));g.gain.linearRampToValueAtTime(0,end);}
+ n.connect(g);g.connect(to);s.start(t,from,L);return g;}
+/* ---------- cards ----------
+   Real paper on a real desk, a few takes of every move. The same take never plays twice in a row. */
+let snd=store.get('rt-snd')!=='off';
 function sndUI(){const b=$('#snd-btn');if(!b)return;b.setAttribute('aria-pressed',snd);b.innerHTML=IC(snd?'speaker':'mute');b.title=b.ariaLabel=snd?T('snd_off'):T('snd_on');}
-function wn(a){if(!nbuf){const n=a.sampleRate,bf=a.createBuffer(1,n,a.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;nbuf=bf;}return nbuf;}
-function pchain(a){const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=1300+Math.random()*500;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500+Math.random()*2500;hp.connect(lp);lp.connect(master);return hp;}
-/* paper: many tiny irregular crackles, like fibres catching, instead of a smooth whoosh */
-function crackle(a,t,dur,d0,d1,gain){const out=pchain(a);let x=0;for(;;){const d=d0+(d1-d0)*(x/dur);x+=-Math.log(1-Math.random())/Math.max(d,1);if(x>=dur)break;const env=Math.pow(Math.sin(Math.PI*x/dur),.7);const amp=gain*env*(.12+Math.random()*.88)*(Math.random()<.07?2.4:1);const len=.0012+Math.random()*.0048;const s=a.createBufferSource();s.buffer=wn(a);const g=a.createGain();g.gain.setValueAtTime(amp,t+x);g.gain.exponentialRampToValueAtTime(.0001,t+x+len);s.connect(g);g.connect(out);s.start(t+x,Math.random()*.8,len+.01);}}
-function thud(a,t,gain,f){const s=a.createBufferSource();s.buffer=wn(a);const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f||650;const g=a.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+.065);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*.8,.08);}
-/* switch: a hard plastic snap, then the lower thock of the lever going over */
-function snap(a,t,f,gain){const s=a.createBufferSource();s.buffer=wn(a);const b=a.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=4;const g=a.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+.014);s.connect(b);b.connect(g);g.connect(master);s.start(t,Math.random()*.8,.02);
- const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*.62,t);o.frequency.exponentialRampToValueAtTime(f*.4,t+.03);og.gain.setValueAtTime(gain*.22,t);og.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(og);og.connect(master);o.start(t);o.stop(t+.04);}
-function paper(kind,force){
+const vary=(x,d)=>x*(1-d+Math.random()*2*d);
+/* cards and buttons share one channel: the same filters and a little warmth on everything.
+   press is a send into it that prints a perc through a real pat on paper, so it comes out with paper on it. */
+let desk=null,press=null;
+function bus(){if(desk||!BUF.land1)return;const a=A(),f=(type,hz,db)=>{const q=a.createBiquadFilter();q.type=type;q.frequency.value=hz;if(db)q.gain.value=db;return q;},v=x=>{const g=a.createGain();g.gain.value=x;return g;};
+ const w=a.createWaveShaper(),c=new Float32Array(513);for(let i=0;i<513;i++)c[i]=Math.tanh(i/128-2)/2;w.curve=c;w.oversample='2x';
+ desk=v(5);[f('highpass',170),w,f('peaking',1500,2.5),f('highshelf',4500,-6),f('lowpass',8500),v(.2),master].reduce((x,y)=>{x.connect(y);return y;},desk);
+ press=v(1);const cv=a.createConvolver();
+ /* a convolver only takes a buffer at the rate of the sound card */
+ const x=BUF.land1.getChannelData(0),k=BUF.land1.sampleRate/a.sampleRate,ir=a.createBuffer(1,Math.floor(x.length/k),a.sampleRate),d=ir.getChannelData(0);for(let i=0;i<d.length;i++){const p=i*k,j=Math.floor(p);d[i]=x[j]+((x[j+1]||0)-x[j])*(p-j);}cv.buffer=ir;
+ press.connect(cv);cv.connect(desk);const dry=v(.3);press.connect(dry);dry.connect(desk);}
+const TAKES={slide:4,land:4,flip:3},LAST={};
+function move(k,t,g,rate=1){if(!desk)return;const n=TAKES[k],i=LAST[k]=((LAST[k]||0)+1+Math.floor(Math.random()*(n-1)))%n;play(k+(i+1),t,{gain:vary(g,.1),rate:rate*vary(1,.05),to:desk});}
+/* ---------- buttons ----------
+   Paper is for the cards, percs are for everything you press: up when something is switched on, down when it goes off. */
+const UP=1.19;
+function blip(t,g,rate){play('graffiti',t,{gain:g,rate,from:.045,len:.06*rate,to:press});}
+function zap(t,g,rate){play('lazer',t,{gain:g,rate,len:.07*rate,to:press});}
+function back(k){const b=BUF[k],n='~'+k;if(b&&!BUF[n]){const c=A().createBuffer(1,b.length,b.sampleRate),d=c.getChannelData(0),x=b.getChannelData(0);for(let i=0;i<x.length;i++)d[i]=x[x.length-1-i];BUF[n]=c;}return n;}
+const B1=.34,G={slide:.42,land:.3,flip:.45};
+function sound(kind,force){
  if(!snd)return;
- try{const a=A(),t=a.currentTime+.005,r=.9+Math.random()*.2;
-  const f=force||1;
-  if(kind==='slide'){crackle(a,t,.12*r,650,1500*f,.5*f);if(!PHYS)thud(a,t+.105*r,.38*f,700);}
-  else if(kind==='land1'){thud(a,t,Math.min(.6,.38*f),700);}
-  else if(kind==='land2'){thud(a,t,.6,560);}
-  else if(kind==='drop'){thud(a,t+.1,.3,620);}
-  else if(kind==='flip'){crackle(a,t,.2*r,220,1500,.55);if(!PHYS)thud(a,t+.19*r,.6,560);}
-  else if(kind==='lang'){crackle(a,t,.07,900,1100,.4);crackle(a,t+.09,.07,900,1100,.4);}
-  else if(kind==='open'){crackle(a,t,.4*r,180,900,.5);thud(a,t+.04,.25,500);}
-  else if(kind==='close'){crackle(a,t,.18*r,500,1100,.45);thud(a,t+.16,.45,600);}
-  else if(kind==='zoom'){thud(a,t,.4,900);crackle(a,t+.01,.06,700,900,.3);}
-  else if(kind==='lightoff'){snap(a,t,2300,.9);snap(a,t+.055,1050,.7);}
-  else if(kind==='lighton'){snap(a,t,3000,.9);snap(a,t+.05,1500,.7);}
-  else if(kind==='on'){thud(a,t,.35,900);}
-  else if(kind==='deal'){crackle(a,t,.55,160,1300,.5);}
-  else if(kind==='land'){thud(a,t,.75,420);crackle(a,t,.06,800,1200,.3);thud(a,t+.07,.3,700);}
-  else if(kind==='turn'){crackle(a,t,.16,300,1400,.5);thud(a,t+.15,.55,560);}
-  else if(kind==='riffle'){for(let n=0;n<9;n++){crackle(a,t+n*.05,.04,900,1600,.38*(1-n*.06));}thud(a,t+.46,.3,800);}
+ try{const t=A().currentTime+.005;bus();const f=Math.min(1.5,force||1);
+  if(kind==='slide'){move('slide',t,G.slide*f,.9+.1*f);if(!PHYS)move('land',t+.12,G.land);}
+  else if(kind==='land1')move('land',t,G.land*f);
+  else if(kind==='land2'||kind==='land')move('land',t,G.land*1.25);
+  else if(kind==='drop')move('land',t+.1,G.land*.8);
+  else if(kind==='stick')move('land',t,G.land);
+  else if(kind==='flip'||kind==='turn'){move('flip',t,G.flip);if(!PHYS||kind==='turn')move('land',t+.24,G.land);}
+  /* one note for each language, in time with the two knocks the deck gets */
+  else if(kind==='topl'||kind==='toen'){const up=kind==='topl';[0,.125].forEach((d,i)=>{blip(t+d,B1,up===!!i?UP:1);move('land',t+d,G.land*.7,up===!!i?1.25:1.05);});}
+  else if(kind==='lighton'||kind==='lightoff'){const on=kind==='lighton';[0,.06].forEach((d,i)=>{zap(t+d,B1,on===!!i?1:.75);move('land',t+d,G.land*(i?.6:.35),on===!!i?1.4:1.1);});}
+  else if(kind==='open'){move('flip',t,G.flip*.7,1.1);play('plaintext',t+.03,{gain:B1*.8,len:.15,to:press});}
+  else if(kind==='close'){move('slide',t,G.slide*.6,1.35);play(back('plaintext'),t+.04,{gain:B1*.8,from:.14,len:.14,to:press});move('land',t+.18,G.land*.8);}
+  else if(kind==='on'){blip(t,B1,UP);move('land',t,G.land*.7,1.25);}
+  else if(kind==='stamp'){play('plaintext',t,{gain:B1*1.4,rate:.55,len:.034,to:press});play('graffiti',t,{gain:B1*1.4,rate:.5,from:.055,len:.05,to:press});move('land',t,G.land*1.5,.8);}
+  else if(kind==='peel'){move('slide',t,G.slide*.7,1.6);play('maybe',t,{gain:B1*.7,rate:.9,from:.01,len:.055,to:press});}
+  else if(kind==='zoom')move('flip',t,G.flip*.6,1.25);
+  else if(kind==='riffle'){for(let n=0;n<5;n++)move('land',t+.07*(n+1),G.land*(.9-n*.1),1.2);}
  }catch(_){}
 }
-$('#snd-btn').onclick=()=>{snd=!snd;store.set('rt-snd',snd?'on':'off');sndUI();if(snd)paper('on');};
+$('#snd-btn').onclick=()=>{snd=!snd;store.set('rt-snd',snd?'on':'off');sndUI();if(snd)sound('on');};
 /* sequencer painting: hold the left button and drag to add steps, hold the right button and drag to erase (touch: the first square decides). A drag is quiet, only the first square is heard */
 let paint=null,lastPv=0;
 function preview(k){const n=performance.now();if(n-lastPv<70)return;lastPv=n;try{hit(k);}catch(_){}}
@@ -637,25 +660,28 @@ addEventListener('pointermove',e=>{if(!paint||e.pointerId!==paint.id)return;
  paint.x=e.clientX;paint.y=e.clientY;});
 const endPaint=e=>{if(paint&&(!e||e.pointerId===paint.id)){paint=null;document.body.classList.remove('painting');}};
 addEventListener('pointerup',endPaint);addEventListener('pointercancel',endPaint);addEventListener('blur',()=>endPaint());
-function hit(k,t0){const a=A(),t=t0||a.currentTime;if(k==='kick'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(master);o.start(t);o.stop(t+.34);}else if(k==='snare'){noise(t,.2,1400,.7);const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(190,t);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.14);}else noise(t,.05,7000,.35);}
+const MIX={kick:.95,clap:.5,hat:.36,open:.62};let ring=null;
+/* a hat closes the open hat that is still ringing */
+function hit(k,t0){const a=A(),t=t0||a.currentTime;if((k==='hat'||k==='open')&&ring){ring.gain.setTargetAtTime(0,t,.006);ring=null;}const g=play(k,t,{gain:MIX[k]});if(k==='open')ring=g;}
 function stopBeat(){if(beating)toggleBeat();}
-let BPM=+store.get('rt-bpm')||92;const SW=.045,TEMPI=[80,92,108,124];let q=[],raf=0,nextT=0,lastHot=-1;
+const TEMPI=[132,140,148,156];let BPM=+store.get('rt-bpm');if(!TEMPI.includes(BPM))BPM=148;let q=[],raf=0,nextT=0,lastHot=-1;
 function sched(){if(!beating)return;const a=A();
  while(nextT<a.currentTime+.14){
-  ['kick','snare','hat'].forEach(k=>{if(pat[k].includes(step))hit(k,nextT);});
+  Object.keys(pat).forEach(k=>{if(pat[k].includes(step))hit(k,nextT);});
   q.push({s:step,t:nextT});
   nextT+=60/BPM/4;step=(step+1)%16;}
 }
 function paintHot(){if(!beating){raf=0;return;}const a=ac;let cur=null;while(q.length&&q[0].t<=a.currentTime+.01){cur=q.shift().s;}
  if(cur!==null&&cur!==lastHot){lastHot=cur;if(PHYS)thump(cur);$$('.seqrow button.hot').forEach(x=>x.classList.remove('hot'));$$('.seqrow').forEach(r=>{const x=r.querySelector(`[data-s="${cur}"]`);if(x)x.classList.add('hot');});}
  raf=requestAnimationFrame(paintHot);}
-/* every hit is felt outside the sequencer: a kick lifts the card off its shadow and jolts the stack, a snare flicks the pile, a hat ticks the tab. The card itself stays put so the steps do not move under the pointer. Hits wear thin when they come close together. */
+/* every hit is felt outside the sequencer: a kick lifts the card off its shadow and jolts the stack, a clap flicks the pile, a hat ticks the tab and an open hat lets it swing. The card itself stays put so the steps do not move under the pointer. Hits wear thin when they come close together. */
 let worn=0,wornAt=0;
 function thump(s){
  const now=performance.now(),b=B[cur];if(!b)return;worn*=Math.exp(-(now-wornAt)/900);wornAt=now;const e=1/(1+worn);
  if(pat.kick.includes(s)){b.vj+=330*e;B.forEach((o,i)=>{if(o&&i>cur&&i<cur+5){o.vx+=(230-(i-cur)*36)*e;o.vy-=70*e;}});worn+=.45;}
- if(pat.snare.includes(s)){const pb=B[cur-1];if(pb){pb.vr-=38*e;pb.vy-=50*e;}B.forEach((o,i)=>{if(o&&i>cur&&i<cur+5)o.vr+=10*e;});worn+=.25;}
+ if(pat.clap.includes(s)){const pb=B[cur-1];if(pb){pb.vr-=38*e;pb.vy-=50*e;}B.forEach((o,i)=>{if(o&&i>cur&&i<cur+5)o.vr+=10*e;});worn+=.25;}
  if(pat.hat.includes(s)){const at=$('.tab[aria-current]',rail);if(at&&at.animate)at.animate([{translate:'0 -3px'},{translate:'0 0'}],{duration:130,easing:'ease-out'});}
+ if(pat.open.includes(s)){const at=$('.tab[aria-current]',rail);if(at&&at.animate)at.animate([{translate:'0 -8px',rotate:'-2deg'},{translate:'0 -3px',rotate:'1deg',offset:.45},{translate:'0 0',rotate:'0deg'}],{duration:380,easing:'ease-out'});}
  wake();
 }
 function beatUI(){const bt=$('[data-beat]');if(bt)bt.innerHTML=beatLabel();}
@@ -671,7 +697,7 @@ function deal(){
  const d=document.createElement('div');d.className='deal';d.innerHTML='';c.appendChild(d);f.style.visibility='hidden';
  const P='perspective(2600px) ';
  const turn=()=>{
-  paper('turn');
+  sound('turn');
   const b=d.animate([{transform:P+'rotateY(0deg)'},{transform:P+'rotateY(90deg)'}],{duration:300,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
   b.onfinish=()=>{
    f.style.visibility='';
@@ -679,20 +705,20 @@ function deal(){
    d.remove();
    e.onfinish=()=>{
     els.forEach((el,i)=>{el.style.transitionDelay=(i*70)+'ms';});
-    intro=false;fan=true;layout();fan=false;paper('riffle');
+    intro=false;fan=true;layout();fan=false;sound('riffle');
     setTimeout(()=>els.forEach(el=>{el.style.transitionDelay='';}),1400);
    };
   };
  };
  const flight=()=>{
-  paper('deal');
+  sound('slide');
   const a=d.animate([
    {opacity:0,transform:'translateY(72vh) rotate(16deg) scale(.5)'},
    {opacity:1,offset:.2,transform:'translateY(40vh) rotate(9deg) scale(.72)'},
    {opacity:1,offset:.68,transform:'translateY(-1.8vh) rotate(-1.6deg) scale(1.015)'},
    {opacity:1,offset:.84,transform:'translateY(.6vh) rotate(.4deg) scale(.998)'},
    {opacity:1,transform:'none'}],{duration:1000,easing:'cubic-bezier(.25,.7,.3,1)',fill:'forwards'});
-  setTimeout(()=>paper('land'),640);
+  setTimeout(()=>sound('land'),640);
   a.onfinish=()=>setTimeout(turn,140);
  };
  /* browsers keep sound locked until the first click, tap or key press: if it is locked, the card waits for that gesture so the deal can be heard */
@@ -705,7 +731,7 @@ function deal(){
   const go=real=>{if(started)return;started=true;clearTimeout(tm);ev.forEach(n=>window.removeEventListener(n,onG,true));
    if(idle)idle.cancel();en.cancel();document.body.classList.remove('dealing');
    d.animate([{transform:'rotate(-1deg)'},{transform:'rotate(0deg) translateY(5px)'},{transform:'none'}],{duration:220,fill:'forwards'});
-   if(real){paper('land');setTimeout(turn,200);}else setTimeout(turn,240);};
+   if(real){sound('land');setTimeout(turn,200);}else setTimeout(turn,240);};
   const onG=()=>go(true);
   ev.forEach(n=>window.addEventListener(n,onG,true));
   tm=setTimeout(()=>go(false),3500);
